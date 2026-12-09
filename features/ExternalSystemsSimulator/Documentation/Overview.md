@@ -33,7 +33,7 @@ The goal is to make MES-side testing more controlled and easier to diagnose—no
 - Run configured actions, such as changing an MES entity's state.
 - Support C# integration tests through simulator utilities.
 
-See [SupportedEndpoints.md](SupportedEndpoints.md) for the actual configured interfaces. The existence of an endpoint does **not** mean all of that external system's business behavior is reproduced.
+The existence of an endpoint does **not** mean all of that external system's business behavior is reproduced.
 
 ## When should it be used?
 

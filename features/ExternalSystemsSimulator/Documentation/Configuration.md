@@ -1,6 +1,6 @@
 # Configuration
 
-[External-Systems-Simulator](../README.md) · Related: [MessageBus.md](MessageBus.md), [SupportedEndpoints.md](SupportedEndpoints.md)
+[External-Systems-Simulator](../README.md) · Related: [MessageBus.md](MessageBus.md)
 
 ## Choose the right kind of configuration
 
@@ -293,7 +293,7 @@ For example, with request `{"Quantity":5}`, the template `{"AsText":"{{Quantity}
 5. Add the relevant routing setup in `SimulatorEndpointSetup` if MES needs new configuration entries. `SetupAll()` only covers the groups implemented there.
 6. Import/deploy the changes and validate the controller is running.
 7. Verify exact event/topic/path spelling, default response, one-time response, statistics, and cleanup.
-8. Add/update automated coverage and the [SupportedEndpoints.md](SupportedEndpoints.md) catalogue in the same change.
+8. Add/update automated coverage
 
 An endpoint entry and properties are necessary but may not be sufficient: routing, Document registration, helpers, and deployment must also agree.
 
