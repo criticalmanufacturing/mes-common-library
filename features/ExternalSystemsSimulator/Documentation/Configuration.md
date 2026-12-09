@@ -1,6 +1,6 @@
 # Configuration
 
-[External-Systems-Simulator](/Home/Development/Tooling/External-Systems-Simulator) · Related: [MessageBus.md](/Home/Development/Tooling/External-Systems-Simulator/MessageBus), [SupportedEndpoints.md](/Home/Development/Tooling/External-Systems-Simulator/SupportedEndpoints)
+[External-Systems-Simulator](../README.md) · Related: [MessageBus.md](MessageBus.md), [SupportedEndpoints.md](SupportedEndpoints.md)
 
 ## Choose the right kind of configuration
 
@@ -54,10 +54,10 @@ The following is an example of the **parsed** extended-data object for an inline
 - `automaticReplyStatusCode` is not the workflow's response-status setting.
 - `timeout` is the driver reply timeout in milliseconds; the current definitions use `60000`.
 - `DefaultBody` and `DefaultStatusCode` define the baseline response.
-- `DocumentName` is also defined in this extended-data object when the baseline is Document-backed. Set it to the MES Document name, not its filename. Omit it for inline-only defaults. See [Document-backed defaults](/Home/Development/Tooling/External-Systems-Simulator/Configuration#document-backed-defaults) for selection behavior and deployment prerequisites.
+- `DocumentName` is also defined in this extended-data object when the baseline is Document-backed. Set it to the MES Document name, not its filename. Omit it for inline-only defaults. See [Document-backed defaults](Configuration.md#document-backed-defaults) for selection behavior and deployment prerequisites.
 - **`DefaultActions` is the field read by the main workflow for persistent actions.** Existing Wiki examples and master data often use `ActionsToExecute` here, but that name is used for runtime `EndpointConfig` actions and is not read as the persistent default-action field by the inspected main workflow.
 
-For example, the `SubstrateMapAPI` master-data definition includes `"DocumentName": "SubstrateMapAPIData"` **inside the Automation Event's `ExtendedData` JSON**, alongside `requestMethod` and the other settings. It is not a separate Automation Event field. See the [Micron ADO master-data definition](https://dev.azure.com/criticalmanufacturing/Micron/_git/Micron?path=/Cmf.Custom.Tests/MasterData/Files/050-Tests-ExternalSystemsSimulator.json&version=GBdevelopment&line=747&lineEnd=748&lineStartColumn=1&lineEndColumn=1&lineStyle=plain&_a=contents).
+For example, the `SubstrateMapAPI` master-data definition includes `"DocumentName": "SubstrateMapAPIData"` **inside the Automation Event's `ExtendedData` JSON**, alongside `requestMethod` and the other settings. It is not a separate Automation Event field.
 
 Most existing events define `DefaultBody: {}` and `DefaultStatusCode: 200`. An empty object is an explicit response body, not a request-echo instruction.
 
@@ -211,7 +211,7 @@ For ordered failure-then-success tests, configure one response, execute and awai
 
 ### Example: configure the same override from C#
 
-Within an initialized Micron test context, reserve `CreateBatch` and verify its pending state before configuring it:
+Within an initialized test context, reserve `CreateBatch` and verify its pending state before configuring it:
 
 ```csharp
 SimulatorCommon.ConfigureEndpoint(
@@ -221,7 +221,7 @@ SimulatorCommon.ConfigureEndpoint(
   HttpStatusCode.OK);
 ```
 
-This requires the simulator utilities/models, `Newtonsoft.Json.Linq`, and `System.Net`. The helper generates a configuration ID. Trigger one integration call with `{"BatchName":"BATCH-EXAMPLE-001"}`; expect HTTP 200 and `{"Acknowledged":true,"Batch":"BATCH-EXAMPLE-001"}`. Then inspect evidence and remove any unused override in your test's `[TestCleanup]`. See the [complete test lifecycle example](/Home/Development/Tooling/External-Systems-Simulator/TestingFramework#example-isolated-integration-test).
+This requires the simulator utilities/models, `Newtonsoft.Json.Linq`, and `System.Net`. The helper generates a configuration ID. Trigger one integration call with `{"BatchName":"BATCH-EXAMPLE-001"}`; expect HTTP 200 and `{"Acknowledged":true,"Batch":"BATCH-EXAMPLE-001"}`. Then inspect evidence and remove any unused override in your test's `[TestCleanup]`. See the [complete test lifecycle example](TestingFramework.md#example-isolated-integration-test).
 
 ## How the response is selected
 
@@ -232,7 +232,7 @@ In normal statistics-enabled operation:
 3. For a selected configuration, send its body, falling back to `{}` if that body is null/absent, and its status, falling back to `200`.
 4. Only when no endpoint configuration is selected does the response workflow fall back to the request body (or `{}`) and a status fallback of `200`.
 
-Global response defaults are **not** a universal fallback in this mode. The `NoStatistics` response branch differs; see [Troubleshooting.md](/Home/Development/Tooling/External-Systems-Simulator/Troubleshooting#implementation-limitations).
+Global response defaults are **not** a universal fallback in this mode. The `NoStatistics` response branch differs; see [Troubleshooting.md](Troubleshooting.md#implementation-limitations).
 
 ### Example: response precedence
 
@@ -245,7 +245,7 @@ Assume an isolated endpoint has the inline baseline `{"Source":"inline"}` with s
 | None                                           | References the example Document       | `202`, `{"Source":"document"}`; inline fields are not merged |
 | None                                           | References an inaccessible Document   | Investigate the Document error; do not expect an inline fallback |
 
-After the override in the first row is consumed, the next call uses the applicable baseline unless another override remains. For shared running-setting payloads and mode restrictions, see [Global configuration and running modes](/Home/Development/Tooling/External-Systems-Simulator/MessageBus#global-configuration-and-running-modes).
+After the override in the first row is consumed, the next call uses the applicable baseline unless another override remains. For shared running-setting payloads and mode restrictions, see [Global configuration and running modes](MessageBus.md#global-configuration-and-running-modes).
 
 ## Dynamic values in bodies and actions
 
@@ -282,7 +282,7 @@ Result:
 
 Interpolation recursively visits string values in objects and arrays, including selected action parameters. It uses dot paths and numeric array indexes; it is not a general query language or script evaluator. Missing/null paths become an empty string. Substituted values are converted to text, so `"{{Quantity}}"` produces a string, not a numeric JSON value. Object keys are not interpolated. Use literal JSON numbers/booleans where fixed typed values are required.
 
-For example, with request `{"Quantity":5}`, the template `{"AsText":"{{Quantity}}","FixedNumber":5,"Missing":"{{Unknown}}"}` resolves to `{"AsText":"5","FixedNumber":5,"Missing":""}`. For interpolated action parameters, see the [CustomCode example](/Home/Development/Tooling/External-Systems-Simulator/Actions#customcode).
+For example, with request `{"Quantity":5}`, the template `{"AsText":"{{Quantity}}","FixedNumber":5,"Missing":"{{Unknown}}"}` resolves to `{"AsText":"5","FixedNumber":5,"Missing":""}`. For interpolated action parameters, see the [CustomCode example](Actions.md#customcode).
 
 ## Adding an endpoint: developer checklist
 
@@ -293,7 +293,7 @@ For example, with request `{"Quantity":5}`, the template `{"AsText":"{{Quantity}
 5. Add the relevant routing setup in `SimulatorEndpointSetup` if MES needs new configuration entries. `SetupAll()` only covers the groups implemented there.
 6. Import/deploy the changes and validate the controller is running.
 7. Verify exact event/topic/path spelling, default response, one-time response, statistics, and cleanup.
-8. Add/update automated coverage and the [SupportedEndpoints.md](/Home/Development/Tooling/External-Systems-Simulator/SupportedEndpoints) catalogue in the same change.
+8. Add/update automated coverage and the [SupportedEndpoints.md](SupportedEndpoints.md) catalogue in the same change.
 
 An endpoint entry and properties are necessary but may not be sufficient: routing, Document registration, helpers, and deployment must also agree.
 

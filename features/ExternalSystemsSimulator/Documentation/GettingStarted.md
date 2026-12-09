@@ -1,6 +1,6 @@
 # Getting started
 
-[External-Systems-Simulator](/Home/Development/Tooling/External-Systems-Simulator) · Background: [Overview.md](/Home/Development/Tooling/External-Systems-Simulator/Overview)
+[External-Systems-Simulator](../README.md) · Background: [Overview.md](Overview.md)
 
 This guide explains how to use the simulator for an MES integration test, from finding the correct endpoint to restoring the environment afterward. It assumes an existing MES test environment; installation and deployment are outside its scope.
 
@@ -27,11 +27,11 @@ For automated tests, `SimulatorEndpointSetup.ValidateControllerRunning()` provid
 
 The simulator's internal base address is `http://externalsystemssimulatormanager:8080`. A client outside the environment's network needs an approved access route; do not assume the simulator is available on your computer's localhost.
 
-If these checks fail, resolve them with the environment owner before proceeding. See [Troubleshooting.md](/Home/Development/Tooling/External-Systems-Simulator/Troubleshooting).
+If these checks fail, resolve them with the environment owner before proceeding. See [Troubleshooting.md](Troubleshooting.md).
 
 ## 2. Find the integration you want to simulate
 
-Start with the MES operation you want to test and identify the external call it should make. Find that call in [SupportedEndpoints.md](/Home/Development/Tooling/External-Systems-Simulator/SupportedEndpoints) and record:
+Start with the MES operation you want to test and identify the external call it should make. Find that call in [SupportedEndpoints.md](SupportedEndpoints.md) and record:
 
 | Information                            | Why you need it                                                  |
 | -------------------------------------- | ---------------------------------------------------------------- |
@@ -42,7 +42,7 @@ Start with the MES operation you want to test and identify the external call it 
 
 The HTTP path, Automation Event name, and C# constant name are different identifiers but should refer to the same endpoint. Use the exact event name for MessageBus operations and the method/path for HTTP traffic. Take each identifier from the catalogue rather than deriving one from another, because the names do not always match.
 
-If the endpoint is not registered, a developer must add and deploy it first. **A runtime Configure request cannot create an endpoint.** For instructions follow [Configuration.md](/Home/Development/Tooling/External-Systems-Simulator/Configuration#adding-an-endpoint-developer-checklist).
+If the endpoint is not registered, a developer must add and deploy it first. **A runtime Configure request cannot create an endpoint.** For instructions follow [Configuration.md](Configuration.md#adding-an-endpoint-developer-checklist).
 
 ## 3. Route the MES integration to the simulator
 
@@ -58,11 +58,11 @@ Choose the setup method for your situation:
 
 | How you are working                                      | How to set up routing                                                                                                                                                                                                              |
 | -------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Automated C# test                                        | Use the relevant `SimulatorEndpointSetup` utility method with a managed `ConfigurationEntryManager`, which allows proper cleanup (more details on [TestingFramework](/Home/Development/Tooling/External-Systems-Simulator/TestingFramework#prerequisites-and-routing))          |
+| Automated C# test                                        | Use the relevant `SimulatorEndpointSetup` utility method with a managed `ConfigurationEntryManager`, which allows proper cleanup (more details on [TestingFramework](TestingFramework.md#prerequisites-and-routing))          |
 | Manual MES test                                          | Have the integration/environment owner update the integration's MES configuration entries to the simulator address and route, following that integration's configuration model                                                     |
-| Direct HTTP smoke check<br />(Validate Simulator config) | Follow [Troubleshooting — Direct HTTP smoke test](/Home/Development/Tooling/External-Systems-Simulator/Troubleshooting#direct-http-smoke-test) to confirm HTTP access and send a test request. Beware this checks the simulator but does not establish that MES is routed correctly. |
+| Direct HTTP smoke check<br />(Validate Simulator config) | Follow [Troubleshooting — Direct HTTP smoke test](Troubleshooting.md#direct-http-smoke-test) to confirm HTTP access and send a test request. Beware this checks the simulator but does not establish that MES is routed correctly. |
 
-Integrations may use separate base-address and route settings; others use a complete endpoint URL. Ensure routes match what is set up on the simulator. See [TestingFramework](/Home/Development/Tooling/External-Systems-Simulator/TestingFramework#prerequisites-and-routing) for routing helpers.
+Integrations may use separate base-address and route settings; others use a complete endpoint URL. Ensure routes match what is set up on the simulator. See [TestingFramework](TestingFramework.md#prerequisites-and-routing) for routing helpers.
 
 ## 4. Choose the response behavior
 
@@ -72,17 +72,17 @@ First check whether the deployed default already meets your needs. **You do not 
 | ---------------------------------------------- | ------------------------------------------------------------------------------------- |
 | Use existing baseline behavior                 | Leave the response unchanged; confirm no pending override takes precedence            |
 | Return a different body or status for one call | Add a one-time override through MessageBus or `SimulatorCommon.ConfigureEndpoint()` |
-| Provide the same baseline behavior repeatedly | Configure and deploy persistent defaults in the Automation Event's `ExtendedData` JSON; for a Document-backed baseline, set `DocumentName` there to the MES Document name. See [Document-backed defaults](/Home/Development/Tooling/External-Systems-Simulator/Configuration#document-backed-defaults). |
+| Provide the same baseline behavior repeatedly | Configure and deploy persistent defaults in the Automation Event's `ExtendedData` JSON; for a Document-backed baseline, set `DocumentName` there to the MES Document name. See [Document-backed defaults](Configuration.md#document-backed-defaults). |
 | Perform an MES side effect                     | Configure an action and plan verification and restoration of the affected entity      |
 
 For an override, specify the event name, response status, response body, and any actions. A configuration ID aids traceability; it does not reserve the response for a particular test or request body.
 
 Follow the instructions for your chosen method:
 
-- [Configuration.md](/Home/Development/Tooling/External-Systems-Simulator/Configuration) — persistent defaults, Documents, overrides, and dynamic values.
-- [MessageBus.md](/Home/Development/Tooling/External-Systems-Simulator/MessageBus#configure) — request/reply topics and payloads for a MessageBus client.
-- [TestingFramework.md](/Home/Development/Tooling/External-Systems-Simulator/TestingFramework) — C# configuration and test lifecycle.
-- [Actions.md](/Home/Development/Tooling/External-Systems-Simulator/Actions) — state transitions and custom logic.
+- [Configuration.md](Configuration.md) — persistent defaults, Documents, overrides, and dynamic values.
+- [MessageBus.md](MessageBus.md#configure) — request/reply topics and payloads for a MessageBus client.
+- [TestingFramework.md](TestingFramework.md) — C# configuration and test lifecycle.
+- [Actions.md](Actions.md) — state transitions and custom logic.
 
 Most reviewed endpoints default to HTTP 200 with `{}`, not an echo of the incoming request. Document-backed endpoints use the defaults from the Document referenced by the event's deployed `ExtendedData.DocumentName`. Creating a new Document alone does not change an endpoint's response.
 
@@ -95,7 +95,7 @@ Before configuring or executing:
 - If evidence is required, confirm statistics are enabled and inspect existing records through `ExternalSystemsSimulator.Retrieve.Statistics.<EventName>` with payload `{}`.
 - Save any evidence that must be retained, clear only the agreed state, and verify cleanup.
 
-Use explicit configuration/statistics retrieval rather than combined retrieval in the inspected implementation. Clear operations also have caveats: a reply alone does not prove state was removed. See [MessageBus.md](/Home/Development/Tooling/External-Systems-Simulator/MessageBus#clear) for details on how to proceed with the requests.
+Use explicit configuration/statistics retrieval rather than combined retrieval in the inspected implementation. Clear operations also have caveats: a reply alone does not prove state was removed. See [MessageBus.md](MessageBus.md#clear) for details on how to proceed with the requests.
 
 Avoid global running-mode changes for routine testing. They affect other callers, and restoring `Full` has a known implementation limitation (eg: Performance Testing/Parallel runs).
 
@@ -121,7 +121,7 @@ Check both the MES outcome and simulator evidence:
 | MES handled the result correctly | Expected business outcome, error handling, retry, or entity state      |
 | Actions completed as expected    | Actual state of affected entities and relevant logs                    |
 
-Use the statistics MessageBus topic above or `SimulatorCommon.GetEndpointStatistics()`. See [Statistics.md](/Home/Development/Tooling/External-Systems-Simulator/Statistics) for field meanings and limitations.
+Use the statistics MessageBus topic above or `SimulatorCommon.GetEndpointStatistics()`. See [Statistics.md](Statistics.md) for field meanings and limitations.
 
 A deliberately configured HTTP error is not necessarily a simulator failure. Conversely, a successful status or expected call count alone does not prove correctness.
 

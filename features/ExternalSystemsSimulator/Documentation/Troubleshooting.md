@@ -1,6 +1,6 @@
 # Troubleshooting and operational safety
 
-[External-Systems-Simulator](/Home/Development/Tooling/External-Systems-Simulator) · Related: [Statistics.md](/Home/Development/Tooling/External-Systems-Simulator/Statistics), [MessageBus.md](/Home/Development/Tooling/External-Systems-Simulator/MessageBus)
+[External-Systems-Simulator](../README.md) · Related: [Statistics.md](Statistics.md), [MessageBus.md](MessageBus.md)
 
 ## First checks
 
@@ -11,7 +11,7 @@
 5. Inspect pending configurations and statistics through the explicit subsection topics.
 6. Preserve logs/evidence before any destructive reset.
 
-The same UI availability check is described in [GettingStarted.md](/Home/Development/Tooling/External-Systems-Simulator/GettingStarted#check-availability-in-the-mes-ui). Automated tests can use `SimulatorEndpointSetup.ValidateControllerRunning()` to check the simulator controller's state; this does not replace endpoint, routing, or connectivity verification.
+The same UI availability check is described in [GettingStarted.md](GettingStarted.md#check-availability-in-the-mes-ui). Automated tests can use `SimulatorEndpointSetup.ValidateControllerRunning()` to check the simulator controller's state; this does not replace endpoint, routing, or connectivity verification.
 
 ## Symptom guide
 
@@ -33,7 +33,7 @@ The same UI availability check is described in [GettingStarted.md](/Home/Develop
 | Persistent actions do not run                                                    | Use `DefaultActions` in event/Document defaults, not the runtime field name `ActionsToExecute`                                                                                                                                                  |
 | LogEvent fails                                                                   | Verify entity identity/type, permissions, current state, and a valid transition to `ToState`                                                                                                                                                      |
 | CustomCode runs but reply is unchanged                                           | Its return value is logged, not used as the HTTP body                                                                                                                                                                                               |
-| New Document has no effect | Verify that `DocumentName` inside the Automation Event's deployed `ExtendedData` JSON references the intended MES Document name. Creating a Document alone does not select it. Check that no pending override takes precedence; see [Document-backed defaults](/Home/Development/Tooling/External-Systems-Simulator/Configuration#document-backed-defaults). |
+| New Document has no effect | Verify that `DocumentName` inside the Automation Event's deployed `ExtendedData` JSON references the intended MES Document name. Creating a Document alone does not select it. Check that no pending override takes precedence; see [Document-backed defaults](Configuration.md#document-backed-defaults). |
 | Document-backed response fails | Check the event's `ExtendedData.DocumentName` reference, imported Document content, JSON validity, access, and download errors. |
 | Statistics are null/unavailable                                                  | Check `RunningMode`; `NoStatistics` disables collection and helper retrieval                                                                                                                                                                    |
 | Combined query has no arrays                                                     | Use explicit `.Configuration.` and `.Statistics.` requests; combined retrieval is defective in this snapshot                                                                                                                                    |
@@ -50,14 +50,14 @@ These are **static source-review findings**, not claims that all deployments exh
 | Typical defaults do not echo                         | Events define `{}`; normal response uses configured body                              | Assert actual baseline instead of relying on the old overview                              |
 | Persistent action field mismatch                     | Main workflow reads `DefaultActions`; existing data/examples use `ActionsToExecute` | Use the field actually read; validate after deployment                                     |
 | Combined endpoint retrieval returns running settings | Retrieve returns early when subsection is absent                                        | `GetCurrentConfiguration()` is not reliable for its documented combined result           |
-| Endpoint Clear passes a Promise to storage           | `GetFilteredList()` is async but not awaited at `store()` call sites                | Verify behavior with the actual framework; do not assert successful cleanup from the reply ([Bug 53758](https://dev.azure.com/criticalmanufacturing/Micron/_workitems/edit/53758)) |
-| Restoring numeric `Full` can be ignored            | Global updater tests truthiness; `Full = 0`                                           | A setter/restore call may leave the instance in `NoStatistics` ([User Story 53762](https://dev.azure.com/criticalmanufacturing/Micron/_workitems/edit/53762))                           |
-| Global defaults differ by mode                       | Normal response branch does not consult global response defaults; `NoStatistics` does | Do not advertise a single universal default-precedence chain ([User Story 53762](https://dev.azure.com/criticalmanufacturing/Micron/_workitems/edit/53762))                               |
+| Endpoint Clear passes a Promise to storage           | `GetFilteredList()` is async but not awaited at `store()` call sites                | Verify behavior with the actual framework; do not assert successful cleanup from the reply |
+| Restoring numeric `Full` can be ignored            | Global updater tests truthiness; `Full = 0`                                           | A setter/restore call may leave the instance in `NoStatistics`                            |
+| Global defaults differ by mode                       | Normal response branch does not consult global response defaults; `NoStatistics` does | Do not advertise a single universal default-precedence chain                                |
 | `NoStatistics` assumes an endpoint config exists   | Response branch directly accesses `endpointConfig.StatusCode` and `.BodyToSend`     | Missing configuration can fail; test intended load behavior separately                     |
 | NoStatistics retrieval/cleanup differ                | Explicit subsection retrieval throws; standard helper cleanup returns early             | No evidence is not evidence of no traffic; coordinate reset procedures                     |
 | Statistics model is richer than populated records    | `RequestId` declared but not assigned; error branch sets only error/status            | Do not promise complete IDs or payloads for every record                                   |
 | Configure retries can duplicate overrides            | Client retries; server appends without ID deduplication                                 | Inspect unexpected remaining responses after uncertain control replies                     |
-| Names/constants can disagree                         | PLM `ProcesssedWorkPackage` event versus `ProcessedWorkPackage` helper value        | Verify actual event suffix; coordinate a source fix ([Bug 53765](https://dev.azure.com/criticalmanufacturing/Micron/_workitems/edit/53765))                                        |
+| Names/constants can disagree                         | PLM `ProcesssedWorkPackage` event versus `ProcessedWorkPackage` helper value        | Verify actual event suffix; coordinate a source fix                       |
 
 No full runtime acceptance suite was executed as part of this documentation draft. Resolve or verify these findings on the intended release before publishing examples as guaranteed behavior.
 
@@ -71,13 +71,13 @@ In case your configuration is not working as expected, or just want to ensure it
 
 To configure the same access for a manual smoke test:
 
-1. Ensure Docker is running and identify the Docker network containing `externalsystemssimulatormanager`. List networks with `docker network ls`, then check the intended network with `docker network inspect <network-name>`.  For example purposes, `micron-local-11_3_6_default` will be used, replace it with your local environment's actual network name.
+1. Ensure Docker is running and identify the Docker network containing `externalsystemssimulatormanager`. List networks with `docker network ls`, then check the intended network with `docker network inspect <network-name>`.  For example purposes, `mes-local-11_3_6_default` will be used, replace it with your local environment's actual network name.
 2. Ensure host port `8080` is available and no unrelated container already uses the name `port-forwarder` (if so, adjust accordingly). In your devcontainer shell (or equivalent), run the following after adjusting the network name:
 
    ```powershell
    docker run -d `
        --name port-forwarder `
-       --network micron-local-11_3_6_default `
+       --network mes-local-11_3_6_default `
        -p 8080:8080 `
        alpine/socat `
        TCP-LISTEN:8080,fork TCP-CONNECT:externalsystemssimulatormanager:8080
@@ -91,9 +91,9 @@ This forwarding only provides direct HTTP access; it does not change MES integra
 
 ### Send and verify a smoke-test request
 
-1. Complete the availability checks above and coordinate use of the selected endpoint. Confirm it is imported and enabled, inspect pending overrides through [explicit configuration retrieval](/Home/Development/Tooling/External-Systems-Simulator/MessageBus#retrieve), and verify that its baseline and any actions are safe for the test. Do not consume another scenario's override or clear shared state.
+1. Complete the availability checks above and coordinate use of the selected endpoint. Confirm it is imported and enabled, inspect pending overrides through [explicit configuration retrieval](MessageBus.md#retrieve), and verify that its baseline and any actions are safe for the test. Do not consume another scenario's override or clear shared state.
 2. Use the local base address configured above. A client already on the MES service network can instead use the internal address `http://externalsystemssimulatormanager:8080`; that does not require the host port forwarder.
-3. In an HTTP client such as Postman, prepare a request using the exact method and path from [SupportedEndpoints.md](/Home/Development/Tooling/External-Systems-Simulator/SupportedEndpoints). For example, when the deployed `SamplingSystem` endpoint has its reviewed defaults and no pending override, use:
+3. In an HTTP client such as Postman, prepare a request using the exact method and path from [SupportedEndpoints.md](SupportedEndpoints.md). For example, when the deployed `SamplingSystem` endpoint has its reviewed defaults and no pending override, use:
 
    | Request setting | Value                                         |
    | --------------- | --------------------------------------------- |
@@ -104,8 +104,8 @@ This forwarding only provides direct HTTP access; it does not change MES integra
 
    For an in-network client, the example URL is `http://externalsystemssimulatormanager:8080/api/SamplingSystem/`. This is an existing endpoint, not a dedicated health-check route.
 4. Send **one** request and inspect the HTTP status and body. The reviewed `SamplingSystem` baseline returns **HTTP 200** with `{}`. If deployed defaults have changed or an override is intentionally configured, compare with that expected response instead. Do not blindly retry if configured actions might change MES entities.
-5. If statistics are enabled, retrieve `ExternalSystemsSimulator.Retrieve.Statistics.SamplingSystem` with payload `{}` through MessageBus. Check the observation time, `ReceivedBody`, `ReplySent`, and `StatusCodeSent` to confirm the intended endpoint handled the request. See [Statistics.md](/Home/Development/Tooling/External-Systems-Simulator/Statistics). MessageBus access is separate from HTTP access.
-6. Preserve required evidence, remove only agreed test state and verify cleanup, and restore any affected entities. If you created the temporary forwarder above, remove it with `docker rm -f port-forwarder` when finished; do not remove a forwarder owned by another user or test. See [GettingStarted.md — Clean up and restore](/Home/Development/Tooling/External-Systems-Simulator/GettingStarted#7-clean-up-and-restore).
+5. If statistics are enabled, retrieve `ExternalSystemsSimulator.Retrieve.Statistics.SamplingSystem` with payload `{}` through MessageBus. Check the observation time, `ReceivedBody`, `ReplySent`, and `StatusCodeSent` to confirm the intended endpoint handled the request. See [Statistics.md](Statistics.md). MessageBus access is separate from HTTP access.
+6. Preserve required evidence, remove only agreed test state and verify cleanup, and restore any affected entities. If you created the temporary forwarder above, remove it with `docker rm -f port-forwarder` when finished; do not remove a forwarder owned by another user or test. See [GettingStarted.md — Clean up and restore](GettingStarted.md#7-clean-up-and-restore).
 
 If the request cannot connect, check DNS, network access, and port mapping/forwarding before changing endpoint responses. If the route is not found, confirm the deployed method and path. If the response differs, inspect pending overrides and deployed defaults. Use the symptom guide above for further checks.
 

@@ -1,6 +1,6 @@
 # Statistics
 
-[External-Systems-Simulator](/Home/Development/Tooling/External-Systems-Simulator) · Technical reference: [MessageBus.md](/Home/Development/Tooling/External-Systems-Simulator/MessageBus#retrieve)
+[External-Systems-Simulator](../README.md) · Technical reference: [MessageBus.md](MessageBus.md#retrieve)
 
 ## What are they?
 
@@ -86,4 +86,4 @@ Do not use configuration ID alone as isolation: an unrelated request can consume
 - A record describes the workflow's selected reply; it is not independent proof that the caller received it across the network.
 - Request bodies and logs may contain sensitive business data. Apply environment access, evidence-redaction, and retention policies.
 
-For C# examples see [TestingFramework.md](/Home/Development/Tooling/External-Systems-Simulator/TestingFramework). For unexpected empty or incomplete data see [Troubleshooting.md](/Home/Development/Tooling/External-Systems-Simulator/Troubleshooting).
+For C# examples see [TestingFramework.md](TestingFramework.md). For unexpected empty or incomplete data see [Troubleshooting.md](Troubleshooting.md).

@@ -1,10 +1,10 @@
 # Overview
 
-[External-Systems-Simulator](/Home/Development/Tooling/External-Systems-Simulator) · Next: [GettingStarted.md](/Home/Development/Tooling/External-Systems-Simulator/GettingStarted)
+[External-Systems-Simulator](../README.md) · Next: [GettingStarted.md](GettingStarted.md)
 
 ## What is it?
 
-The **External Systems Simulator** is a service that imitates the HTTP responses of Micron's external systems. Instead of MES sending a request to the actual SAP, Batch Manager, or another integration, a test environment can route that request to the simulator.
+The **External Systems Simulator** is a service that imitates the HTTP responses of external systems. Instead of MES sending a request to the actual SAP, Batch Manager, or another integration, a test environment can route that request to the simulator.
 
 For example, a tester can ask: “What should MES do if the external system rejects this production-order message?” The simulator can return an agreed error response so that the team can check MES's behavior without causing a real external-system failure.
 
@@ -31,9 +31,9 @@ The goal is to make MES-side testing more controlled and easier to diagnose—no
 - Fill response text using values from the incoming request.
 - Record received requests and sent responses when statistics are enabled.
 - Run configured actions, such as changing an MES entity's state.
-- Support C# integration tests through Micron's simulator utilities.
+- Support C# integration tests through simulator utilities.
 
-See [SupportedEndpoints.md](/Home/Development/Tooling/External-Systems-Simulator/SupportedEndpoints) for the actual configured interfaces. The existence of an endpoint does **not** mean all of that external system's business behavior is reproduced.
+See [SupportedEndpoints.md](SupportedEndpoints.md) for the actual configured interfaces. The existence of an endpoint does **not** mean all of that external system's business behavior is reproduced.
 
 ## When should it be used?
 
@@ -47,7 +47,7 @@ See [SupportedEndpoints.md](/Home/Development/Tooling/External-Systems-Simulator
 
 ## Defaults versus overrides
 
-**Persistent default:** baseline behavior delivered through master data, either inline or backed by an MES Document that the Automation Event references through `DocumentName` in its `ExtendedData`. Use it for a behavior that should be available repeatedly after the configuration is deployed. See [Document-backed defaults](/Home/Development/Tooling/External-Systems-Simulator/Configuration#document-backed-defaults).
+**Persistent default:** baseline behavior delivered through master data, either inline or backed by an MES Document that the Automation Event references through `DocumentName` in its `ExtendedData`. Use it for a behavior that should be available repeatedly after the configuration is deployed. See [Document-backed defaults](Configuration.md#document-backed-defaults).
 
 **One-time override:** a runtime instruction for one request to an existing endpoint. Use it for an individual test scenario. Once consumed, the endpoint returns to its default unless another override remains.
 

@@ -1,6 +1,6 @@
 # Actions
 
-[External-Systems-Simulator](/Home/Development/Tooling/External-Systems-Simulator) · Related: [Configuration.md](/Home/Development/Tooling/External-Systems-Simulator/Configuration)
+[External-Systems-Simulator](../README.md) · Related: [Configuration.md](Configuration.md)
 
 ## What is an action?
 
@@ -53,7 +53,7 @@ The `ActionStates` are used to track the execution state of the Actions. The JSO
 | `2` | `Processed` | The action workflow has completed successfully. This satisfies dependencies that reference the action's `Id`.                                                         |
 | `3` | `Failed`    | The action workflow reported an error. This is a terminal state for that action.                                                                                        |
 
-For a new action, omit `ActionState` or set it to `0` (`Created`); let the simulator update it during execution. Do not set `Requested`, `Processed`, or `Failed` to request execution or force a result: the coordinator dispatches only `Created` actions. See [Dependencies and completion](/Home/Development/Tooling/External-Systems-Simulator/Actions#dependencies-and-completion) for blocked dependencies and failure handling.
+For a new action, omit `ActionState` or set it to `0` (`Created`); let the simulator update it during execution. Do not set `Requested`, `Processed`, or `Failed` to request execution or force a result: the coordinator dispatches only `Created` actions. See [Dependencies and completion](Actions.md#dependencies-and-completion) for blocked dependencies and failure handling.
 
 ## LogEvent
 

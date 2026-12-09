@@ -1,6 +1,6 @@
 # Supported endpoints
 
-[External-Systems-Simulator](/Home/Development/Tooling/External-Systems-Simulator) · Configuration: [Configuration.md](/Home/Development/Tooling/External-Systems-Simulator/Configuration)
+[External-Systems-Simulator](../README.md) · Configuration: [Configuration.md](Configuration.md)
 
 ## Reading this catalogue
 
@@ -9,7 +9,7 @@ Current Implementation defines **46 Automation Events**, all using `POST`, with 
 - **Event name:** exact identifier for MessageBus topics and stored state.
 - **HTTP path:** exact `DeviceEventId` called by MES or an HTTP test client.
 - **Base URL:** the helper default is `http://externalsystemssimulatormanager:8080`, an internal service address. Localhost is not automatically mapped to it.
-- **Default:** HTTP 200 and `{}` for most events. `SubstrateMapAPI` and `SDMPORecover` use Document-backed baseline responses selected by `DocumentName` inside each Automation Event's `ExtendedData` JSON. Creating a Document alone does not select it; the event reference must be configured and deployed. See [Document-backed defaults](/Home/Development/Tooling/External-Systems-Simulator/Configuration#document-backed-defaults). Overrides can change the selected response.
+- **Default:** HTTP 200 and `{}` for most events. `SubstrateMapAPI` and `SDMPORecover` use Document-backed baseline responses selected by `DocumentName` inside each Automation Event's `ExtendedData` JSON. Creating a Document alone does not select it; the event reference must be configured and deployed. See [Document-backed defaults](Configuration.md#document-backed-defaults). Overrides can change the selected response.
 
 For example, event `CreateBatch` is controlled through `ExternalSystemsSimulator.Configure.CreateBatch` but accepts HTTP calls at `/api/BatchManager/CreateBatch/`.
 

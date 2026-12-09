@@ -1,16 +1,16 @@
 # Testing framework
 
-[External-Systems-Simulator](/Home/Development/Tooling/External-Systems-Simulator) · Audience: automated-test authors
+[External-Systems-Simulator](../README.md) · Audience: automated-test authors
 
 ## How does it work?
 
-Micron's C# utilities send MessageBus control requests to the shared simulator. The application under test still sends its normal HTTP integration request. A test arranges the simulated response, exercises an MES flow, then asserts on request evidence and MES outcomes.
+C# utilities send MessageBus control requests to the shared simulator. The application under test still sends its normal HTTP integration request. A test arranges the simulated response, exercises an MES flow, then asserts on request evidence and MES outcomes.
 
 These helpers do not create a private simulator per test, install master data, or automatically restore MES entities modified by actions.
 
 ## Prerequisites and routing
 
-- Initialize the normal Micron test context and its MessageBus settings.
+- Initialize the normal test context and its MessageBus settings.
 - Ensure the simulator controller is running and the relevant master data is deployed.
 - Use `SimulatorEndpointSetup` to direct the appropriate MES integration settings to the simulator, and retain the returned `ConfigurationEntryManager` for teardown.
 - Use the relevant setup method where possible. `SetupAll()` changes multiple integration routes and only covers groups explicitly implemented in that method; it does not automatically discover every event.
@@ -45,7 +45,7 @@ The current API is not the older `ConfigEndpoint` / `GetCurrentConfig` / `ClearC
 - `GetEndpointStatistics()` validates `expectedCount` only when no custom callback is supplied. If both are supplied, the custom callback takes precedence.
 - With `NoStatistics`, `GetEndpointStatistics()` and `GetCurrentConfiguration()` return `null` before requesting endpoint data.
 - `GetCurrentConfiguration()` uses combined retrieval, which returns `RunningConfig` rather than the promised arrays in the inspected workflow. Use explicit MessageBus configuration retrieval and `GetEndpointStatistics()` instead.
-- `ClearConfiguration()` tries to retain global configuration by default, but returns without clearing in `NoStatistics`. Endpoint clearing also has the asynchronous workflow issue described in [MessageBus.md](/Home/Development/Tooling/External-Systems-Simulator/MessageBus#clear).
+- `ClearConfiguration()` tries to retain global configuration by default, but returns without clearing in `NoStatistics`. Endpoint clearing also has the asynchronous workflow issue described in [MessageBus.md](MessageBus.md#clear).
 
 ## Recommended test lifecycle
 
@@ -59,7 +59,7 @@ Put setup in the initialize phases and **all teardown and cleanup in the cleanup
 | `[TestCleanup]`                | Preserve required evidence first, restore entity state, remove unused overrides, then tear down routing with the retained manager. Use null-conditional calls because initialization may have failed part-way |
 | `[ClassCleanup]` (if used)     | Tear down routing that was set up in `[ClassInitialize]`                                                                                                                                                    |
 
-Cleanup phases are not a substitute for verification: after clearing, confirm deletion through explicit configuration/statistics retrieval (see [MessageBus.md](/Home/Development/Tooling/External-Systems-Simulator/MessageBus#clear)). Do not use a global Clear as routine setup or cleanup in a shared parallel test run.
+Cleanup phases are not a substitute for verification: after clearing, confirm deletion through explicit configuration/statistics retrieval (see [MessageBus.md](MessageBus.md#clear)). Do not use a global Clear as routine setup or cleanup in a shared parallel test run.
 
 ## Example: isolated integration test
 
@@ -170,4 +170,4 @@ public static void ClassCleanup()
 
 The repository's `SimulatorTestExamples` is a reference class with its `[TestClass]` attribute commented out, not a guarantee that these examples execute in CI. Its direct HTTP examples also assume a port-forwarding arrangement. Adapt rather than copying those environment assumptions.
 
-See [Actions.md](/Home/Development/Tooling/External-Systems-Simulator/Actions) for state-changing actions and [Troubleshooting.md](/Home/Development/Tooling/External-Systems-Simulator/Troubleshooting) for current limitations.
+See [Actions.md](Actions.md) for state-changing actions and [Troubleshooting.md](Troubleshooting.md) for current limitations.
