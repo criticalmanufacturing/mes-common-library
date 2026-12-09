@@ -31,7 +31,7 @@ If these checks fail, resolve them with the environment owner before proceeding.
 
 ## 2. Find the integration you want to simulate
 
-Start with the MES operation you want to test and identify the external call it should make. Find that call in [SupportedEndpoints.md](SupportedEndpoints.md) and record:
+Start with the MES operation you want to test and identify the external call it should make:
 
 | Information                            | Why you need it                                                  |
 | -------------------------------------- | ---------------------------------------------------------------- |

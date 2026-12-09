@@ -93,7 +93,7 @@ This forwarding only provides direct HTTP access; it does not change MES integra
 
 1. Complete the availability checks above and coordinate use of the selected endpoint. Confirm it is imported and enabled, inspect pending overrides through [explicit configuration retrieval](MessageBus.md#retrieve), and verify that its baseline and any actions are safe for the test. Do not consume another scenario's override or clear shared state.
 2. Use the local base address configured above. A client already on the MES service network can instead use the internal address `http://externalsystemssimulatormanager:8080`; that does not require the host port forwarder.
-3. In an HTTP client such as Postman, prepare a request using the exact method and path from [SupportedEndpoints.md](SupportedEndpoints.md). For example, when the deployed `SamplingSystem` endpoint has its reviewed defaults and no pending override, use:
+3. In an HTTP client such as Postman, prepare a request using the exact method and path. For example, when an `SamplingSystem` endpoint has its reviewed defaults and no pending override, use:
 
    | Request setting | Value                                         |
    | --------------- | --------------------------------------------- |

@@ -24,7 +24,6 @@ The External Systems Simulator stands in for external systems during MES integra
 | [Statistics.md](Documentation/Statistics.md) | What statistics mean, how to retrieve them, and how to use them as test evidence |
 | [Actions.md](Documentation/Actions.md) | LogEvent, CustomCode, dependencies, and side effects |
 | [TestingFramework.md](Documentation/TestingFramework.md) | Current C# helpers, routing setup, test lifecycle, assertions, and cleanup |
-| [SupportedEndpoints.md](Documentation/SupportedEndpoints.md) | Current master-data endpoint catalogue and naming exceptions |
 | [Troubleshooting.md](Documentation/Troubleshooting.md) | Symptoms, checks, shared-environment safety, and implementation limitations |
 
 ## Before changing anything
