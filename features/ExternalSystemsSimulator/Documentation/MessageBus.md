@@ -1,6 +1,6 @@
 # MessageBus reference
 
-[External-Systems-Simulator](/Home/Development/Tooling/External-Systems-Simulator) · Prerequisites: [GettingStarted.md](/Home/Development/Tooling/External-Systems-Simulator/GettingStarted)
+[External-Systems-Simulator](../README.md) · Prerequisites: [GettingStarted.md](GettingStarted.md)
 
 ## Conventions
 
@@ -40,8 +40,8 @@ Topic: `ExternalSystemsSimulator.Configure.CreateBatch`
 | -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `Id`               | Optional configuration label; supply one for traceability. The raw handler stores the payload directly and does not guarantee ID generation                 |
 | `StatusCode`       | Response HTTP status as a number                                                                                                                            |
-| `BodyToSend`       | Response content; supports [dynamic string values](/Home/Development/Tooling/External-Systems-Simulator/Configuration#dynamic-values-in-bodies-and-actions) |
-| `ActionsToExecute` | Optional actions executed for the request; see [Actions.md](/Home/Development/Tooling/External-Systems-Simulator/Actions)                                   |
+| `BodyToSend`       | Response content; supports [dynamic string values](Configuration.md#dynamic-values-in-bodies-and-actions) |
+| `ActionsToExecute` | Optional actions executed for the request; see [Actions.md](Actions.md)                                   |
 
 This creates a one-use response, not an endpoint. The implementation stores configurations with `push()` and consumes with `pop()`: newest first. A configuration is selected by event name, not by matching its body or ID. Prefer configure → execute → await → inspect for each expected call.
 
@@ -133,7 +133,7 @@ The intended operation is to remove matching entries, not retrieve them. `{}` ma
 
 For statistics, filter against statistics fields (for example `EndpointConfig.Id`), not a top-level configuration `Id`.
 
-However, the current endpoint-clear code passes the asynchronous `GetFilteredList()` result into `store()` without awaiting it. Actual deletion/serialization behavior depends on the framework and requires environment verification. A reply is not sufficient proof of successful cleanup: retrieve pending configurations and statistics afterward. (Pending fix from [Bug 53758](https://dev.azure.com/criticalmanufacturing/Micron/_workitems/edit/53758))
+However, the current endpoint-clear code passes the asynchronous `GetFilteredList()` result into `store()` without awaiting it. Actual deletion/serialization behavior depends on the framework and requires environment verification. A reply is not sufficient proof of successful cleanup: retrieve pending configurations and statistics afterward.
 
 #### Example: scoped cleanup and verification
 
@@ -149,9 +149,9 @@ The intended postcondition is no matching entries in each retrieved result. Beca
 
 ### Global clear
 
-Topic `ExternalSystemsSimulator.Clear` with `{}` enumerates persistent keys and removes all keys not starting with `_`. That includes `RunningConfig`, pending responses, statistics, and non-system action state. **Never clear globally while other scenarios are in flight.** (Pending improvement to reset `RunningConfig` to defaults: [User Story 53761](https://dev.azure.com/criticalmanufacturing/Micron/_workitems/edit/53761))
+Topic `ExternalSystemsSimulator.Clear` with `{}` enumerates persistent keys and removes all keys not starting with `_`. That includes `RunningConfig`, pending responses, statistics, and non-system action state. **Never clear globally while other scenarios are in flight.** (Pending improvement to reset `RunningConfig` to defaults)
 
-The normal C# `ClearConfiguration()` helper tries to preserve `RunningConfig` by default, which is different from raw global Clear. In `NoStatistics`, its default path returns without clearing. See [TestingFramework.md](/Home/Development/Tooling/External-Systems-Simulator/TestingFramework).
+The normal C# `ClearConfiguration()` helper tries to preserve `RunningConfig` by default, which is different from raw global Clear. In `NoStatistics`, its default path returns without clearing. See [TestingFramework.md](TestingFramework.md).
 
 ## Global configuration and running modes
 
@@ -175,4 +175,4 @@ This is an advanced shared-instance operation, not a recommended first scenario:
 - The updater only applies **truthy** values. Sending numeric `0` does not restore `Full` from `NoStatistics`; empty strings do not clear defaults.
 - Global defaults are only used in the `NoStatistics` branch of the inspected response workflow, not as a universal normal-mode fallback.
 
-Do not present “set `NoStatistics`, then restore the previous object” as a safe workflow until the mode-reset issue is addressed and verified. Any approved reset affecting `RunningConfig` must be coordinated with the environment owner. (Pending fix for both issues: [User Story 53762](https://dev.azure.com/criticalmanufacturing/Micron/_workitems/edit/53762))
+Do not present “set `NoStatistics`, then restore the previous object” as a safe workflow until the mode-reset issue is addressed and verified. Any approved reset affecting `RunningConfig` must be coordinated with the environment owner. (Pending fix for both issues)

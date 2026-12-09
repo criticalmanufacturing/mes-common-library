@@ -1,6 +1,6 @@
 # Architecture
 
-[External-Systems-Simulator](/Home/Development/Tooling/External-Systems-Simulator) · Audience: developers, integration engineers, environment owners
+[External-Systems-Simulator](../README.md) · Audience: developers, integration engineers, environment owners
 
 ## At a glance
 
@@ -10,7 +10,7 @@ The sequences below focus on the simulator's interactions, not the surrounding t
 
 ### HTTP request and response
 
-This shows normal statistics-enabled request handling. Baseline loading and action execution are expanded in the following diagrams. Error responses and `NoStatistics` have separate implementation behavior; see [Implementation limitations](/Home/Development/Tooling/External-Systems-Simulator/Troubleshooting#implementation-limitations).
+This shows normal statistics-enabled request handling. Baseline loading and action execution are expanded in the following diagrams. Error responses and `NoStatistics` have separate implementation behavior; see [Implementation limitations](Troubleshooting.md#implementation-limitations).
 
 ```mermaid
 sequenceDiagram
@@ -58,7 +58,7 @@ sequenceDiagram
     Main->>Main: Build baseline body, status and actions
 ```
 
-Creating a Document alone does not select it. See [Document-backed defaults](/Home/Development/Tooling/External-Systems-Simulator/Configuration#document-backed-defaults) for registration and deployment requirements.
+Creating a Document alone does not select it. See [Document-backed defaults](Configuration.md#document-backed-defaults) for registration and deployment requirements.
 
 ### LogEvent action
 
@@ -103,7 +103,7 @@ sequenceDiagram
     Store-->>Coordinator: Updated state
 ```
 
-The action diagrams show dispatch and completion reporting, not guaranteed recovery. Failed or missing dependencies can block other actions, and side effects are not automatically rolled back. See [Actions.md](/Home/Development/Tooling/External-Systems-Simulator/Actions).
+The action diagrams show dispatch and completion reporting, not guaranteed recovery. Failed or missing dependencies can block other actions, and side effects are not automatically rolled back. See [Actions.md](Actions.md).
 
 ### Configure a one-time response
 
@@ -148,7 +148,7 @@ sequenceDiagram
     end
 ```
 
-Do not rely on combined endpoint retrieval in this snapshot. Pending configuration results do not include the master-data baseline. See [Retrieve](/Home/Development/Tooling/External-Systems-Simulator/MessageBus#retrieve).
+Do not rely on combined endpoint retrieval in this snapshot. Pending configuration results do not include the master-data baseline. See [Retrieve](MessageBus.md#retrieve).
 
 ### Clear runtime state
 
@@ -176,7 +176,7 @@ sequenceDiagram
     Note over Client,Store: A reply does not prove deletion - verify with explicit retrieval
 ```
 
-Filtered clearing and unawaited store operations have known limitations. Preserve evidence first and verify the result using the [Clear guidance](/Home/Development/Tooling/External-Systems-Simulator/MessageBus#clear).
+Filtered clearing and unawaited store operations have known limitations. Preserve evidence first and verify the result using the [Clear guidance](MessageBus.md#clear).
 
 ### Update shared running settings
 
@@ -196,7 +196,7 @@ sequenceDiagram
     Handler-->>Client: Reply with updated settings
 ```
 
-The truthiness check means numeric `0` does not restore `Full` from `NoStatistics`. See [Global configuration and running modes](/Home/Development/Tooling/External-Systems-Simulator/MessageBus#global-configuration-and-running-modes) before changing shared settings.
+The truthiness check means numeric `0` does not restore `Full` from `NoStatistics`. See [Global configuration and running modes](MessageBus.md#global-configuration-and-running-modes) before changing shared settings.
 
 ## Two interfaces, two purposes
 
@@ -216,7 +216,7 @@ The **Automation Event name**, not the HTTP path or C# constant name, identifies
 5. Configured actions execute and their state is tracked.
 6. The response workflow sends the result and, in normal mode, stores request/response statistics.
 
-See [Configuration.md](/Home/Development/Tooling/External-Systems-Simulator/Configuration) for exact selection rules and [Troubleshooting.md](/Home/Development/Tooling/External-Systems-Simulator/Troubleshooting#implementation-limitations) for the differences between intended behavior and the inspected code.
+See [Configuration.md](Configuration.md) for exact selection rules and [Troubleshooting.md](Troubleshooting.md#implementation-limitations) for the differences between intended behavior and the inspected code.
 
 ## Main components
 
@@ -246,6 +246,6 @@ There is no request-body matching when selecting an override: the next request t
 
 ## Deployment and connectivity
 
-The C# endpoint base URL is `http://externalsystemssimulatormanager:8080`. This is an internal service address. A developer's `localhost:8080` is usable only if an environment-specific port mapping or forwarding route has been established (see [Direct HTTP smoke test](/Home/Development/Tooling/External-Systems-Simulator/Troubleshooting#direct-http-smoke-test) for more details). MessageBus access alone does not prove HTTP reachability, and vice versa.
+The C# endpoint base URL is `http://externalsystemssimulatormanager:8080`. This is an internal service address. A developer's `localhost:8080` is usable only if an environment-specific port mapping or forwarding route has been established (see [Direct HTTP smoke test](Troubleshooting.md#direct-http-smoke-test) for more details). MessageBus access alone does not prove HTTP reachability, and vice versa.
 
-For environment checks and security boundaries, see [Troubleshooting.md](/Home/Development/Tooling/External-Systems-Simulator/Troubleshooting).
+For environment checks and security boundaries, see [Troubleshooting.md](Troubleshooting.md).
