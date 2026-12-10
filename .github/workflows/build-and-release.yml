@@ -4,11 +4,32 @@ on:
   workflow_dispatch:
   push:
     branches: [ "*/dev", "*/dev/*", "*/fix/*" ]
-  pull_request:
+  # pull_request_target (not pull_request) so PRs from forks also get the
+  # secrets the build needs. Because that runs the PR's code with those
+  # secrets, PRs from forks first wait on the "external-contributors"
+  # environment: a maintainer must review the code and approve the run.
+  # Note: for PR runs this workflow file is always taken from the base branch.
+  pull_request_target:
     branches: [ "main*", "*/dev", "*/dev/*" ]
 
+# pull_request_target hands out a read/write GITHUB_TOKEN by default; nothing
+# here needs to write to the repository.
+permissions:
+  contents: read
+
 jobs:
+  authorize-fork:
+    if: github.event_name == 'pull_request_target' && github.event.pull_request.head.repo.full_name != github.repository
+    runs-on: ubuntu-latest
+    environment: external-contributors
+    steps:
+    - run: echo "Run approved for ${{ github.event.pull_request.head.repo.full_name }}@${{ github.event.pull_request.head.sha }}"
+
   build:
+    needs: authorize-fork
+    if: |
+      !cancelled() &&
+      (needs.authorize-fork.result == 'success' || needs.authorize-fork.result == 'skipped')
 
     strategy:
       matrix:
@@ -19,6 +40,10 @@ jobs:
 
     steps:
     - uses: actions/checkout@v4
+      with:
+        # PR runs: the exact (approved) PR commit; pull_request_target would
+        # otherwise check out the base branch. Push/dispatch runs: the pushed commit.
+        ref: ${{ github.event.pull_request.head.sha || github.sha }}
     - name: Setup .NET
       uses: actions/setup-dotnet@v4
       with:
