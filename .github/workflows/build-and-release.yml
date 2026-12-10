@@ -44,6 +44,9 @@ jobs:
         # PR runs: the exact (approved) PR commit; pull_request_target would
         # otherwise check out the base branch. Push/dispatch runs: the pushed commit.
         ref: ${{ github.event.pull_request.head.sha || github.sha }}
+        # Required by actions/checkout to fetch a fork's commit under pull_request_target;
+        # safe only because fork PRs are approved first (see pr.yml / authorize-fork).
+        allow-unsafe-pr-checkout: true
     - name: Setup .NET
       uses: actions/setup-dotnet@v4
       with:
