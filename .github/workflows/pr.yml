@@ -1,14 +1,41 @@
 name: PR
 
+# pull_request_target (not pull_request) so PRs from forks also get the
+# repository secrets that cmf login needs. Because this runs the PR's code with
+# those secrets, PRs from forks first wait on the "external-contributors"
+# environment: a maintainer must review the code and approve the run.
+# PRs from branches of this repository run without approval.
+#
+# Note: with pull_request_target, the workflow files themselves are always taken
+# from the base branch, so a PR cannot change what this pipeline does; changes
+# to .github/workflows/ only take effect after merge.
 on:
-  pull_request:
+  pull_request_target:
     branches: [ "main*", "*/dev*", "*/dev*/*", "*/fix/*", "*/feat/*" ]
 
+# pull_request_target hands out a read/write GITHUB_TOKEN by default; PR
+# validation only needs to read (promote, the only writer, is off for PRs).
+permissions:
+  contents: read
+
 jobs:
+  authorize-fork:
+    if: github.event.pull_request.head.repo.full_name != github.repository
+    runs-on: ubuntu-latest
+    environment: external-contributors
+    steps:
+    - run: echo "Run approved for ${{ github.event.pull_request.head.repo.full_name }}@${{ github.event.pull_request.head.sha }}"
+
   build-changed:
+    needs: authorize-fork
+    if: |
+      !cancelled() &&
+      (needs.authorize-fork.result == 'success' || needs.authorize-fork.result == 'skipped')
     uses: ./.github/workflows/_build-changed.yml
     with:
       base-sha: ${{ github.event.pull_request.base.sha }}
+      # The exact commit that was approved: a later push to the fork starts a
+      # new run (and a new approval) instead of changing what this one builds.
       head-sha: ${{ github.event.pull_request.head.sha }}
       run-pack: false
     secrets: inherit

@@ -41,6 +41,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@v4
+      with:
+        ref: ${{ inputs.head-sha }}
     - name: Validate cmfpackage.json version scheme
       shell: bash
       run: .github/scripts/validate-package-ids-versions.sh
@@ -53,6 +55,7 @@ jobs:
     steps:
     - uses: actions/checkout@v4
       with:
+        ref: ${{ inputs.head-sha }}
         fetch-depth: 0
     - name: Find changed cmfpackage.json directories
       id: list
@@ -169,6 +172,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@v4
+      with:
+        ref: ${{ inputs.head-sha }}
     - name: Setup .NET
       uses: actions/setup-dotnet@v4
       with:
@@ -180,7 +185,15 @@ jobs:
     - name: Install @cmf/cli
       run: npm install -g @criticalmanufacturing/cli
     - name: Login cmf login
-      run: cmf login -t ${{ secrets.Roque_CM_IO_TOKEN }}
+      shell: bash
+      env:
+        CM_IO_TOKEN: ${{ secrets.Roque_CM_IO_TOKEN }}
+      run: |
+        if [ -z "$CM_IO_TOKEN" ]; then
+          echo "::error::Secret Roque_CM_IO_TOKEN is empty or not available to this run."
+          exit 1
+        fi
+        cmf login -t "$CM_IO_TOKEN"
     - name: Build and pack ${{ matrix.package }}
       shell: pwsh
       env:
@@ -236,6 +249,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@v4
+      with:
+        ref: ${{ inputs.head-sha }}
     - name: Setup .NET
       uses: actions/setup-dotnet@v4
       with:
@@ -247,7 +262,15 @@ jobs:
     - name: Install @cmf/cli
       run: npm install -g @criticalmanufacturing/cli
     - name: Login cmf login
-      run: cmf login -t ${{ secrets.Roque_CM_IO_TOKEN }}
+      shell: bash
+      env:
+        CM_IO_TOKEN: ${{ secrets.Roque_CM_IO_TOKEN }}
+      run: |
+        if [ -z "$CM_IO_TOKEN" ]; then
+          echo "::error::Secret Roque_CM_IO_TOKEN is empty or not available to this run."
+          exit 1
+        fi
+        cmf login -t "$CM_IO_TOKEN"
     # Tests-type packages always build AND pack, regardless of run-build/
     # run-pack: their relatedPackages entries (see e.g. IoTMTConnect.Tests's
     # cmfpackage.json) declare preBuild/prePack hooks on the local sibling
@@ -298,6 +321,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@v4
+      with:
+        ref: ${{ inputs.head-sha }}
     - name: Download this run's build artifacts
       uses: actions/download-artifact@v4
       with:
