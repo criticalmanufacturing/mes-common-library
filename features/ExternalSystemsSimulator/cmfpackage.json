@@ -20,10 +20,5 @@
       "version": "11361.0.0"
     }
   ],
-  "testPackages": [
-    {
-      "id": "Cmf.Community.ExternalSystemsSimulator.Tests",
-      "version": "11361.0.0"
-    }
-  ]
+  "testPackages": [  ]
 }
