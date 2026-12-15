@@ -7,5 +7,5 @@
         "ExampleProperty" : "{{bodyProperty.SubProperty}}"
     },
 	"DefaultStatusCode": 200,
-	"ActionsToExecute": []
+	"ActionsToExecute": [ ]
 }
