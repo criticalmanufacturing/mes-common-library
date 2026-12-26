@@ -1,6 +1,6 @@
 {
   "packageId": "Cmf.Community.IoTCustomAutomationConfiguration",
-  "version": "12001.0.0",
+  "version": "12001.0.1",
   "description": "This package deploys Critical Manufacturing Community Customization",
   "packageType": "Root",
   "isInstallable": true,
@@ -18,15 +18,15 @@
     },
     {
       "id": "Cmf.Community.IoTCustomAutomationConfiguration.Business",
-      "version": "12001.0.0"
+      "version": "12001.0.1"
     },
     {
       "id": "Cmf.Community.IoTCustomAutomationConfiguration.Data",
-      "version": "12001.0.0"
+      "version": "12001.0.1"
     },
     {
       "id": "Cmf.Community.IoTCustomAutomationConfiguration.IoT",
-      "version": "12001.0.0"
+      "version": "12001.0.1"
     }
   ]
 }

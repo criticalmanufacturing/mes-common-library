@@ -1,6 +1,6 @@
 {
   "packageId": "Cmf.Community.IoTMESInteroperability.Data",
-  "version": "12001.0.0",
+  "version": "12001.0.1",
   "description": "Cmf Custom Community Cmf.Community.IoTMESInteroperability.Data Package",
   "packageType": "Data",
   "isInstallable": true,
@@ -50,6 +50,11 @@
       "source": "DEEs/ProcessRules/EntityTypes/*",
       "target": "DeeRules/ProcessRules/EntityTypes/",
       "contentType": "EntityTypes"
+    },
+    {
+      "source": "DEEs/ProcessRules/Baseline/Before/*",
+      "target": "DeeRules/ProcessRules/Baseline/Before/",
+      "contentType": "ProcessRulesPre"
     },
     {
       "source": "DEEs/ProcessRules/$(version)/Before/*",

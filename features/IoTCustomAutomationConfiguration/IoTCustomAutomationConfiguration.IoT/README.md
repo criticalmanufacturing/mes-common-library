@@ -58,7 +58,7 @@ The root [`package.json`](package.json) defines an npm workspace that:
 
 - `packageId` identifies the package as `Cmf.Community.IoTCustomAutomationConfiguration.IoT`.
 - `packageType: "IoT"` marks this as a Connect IoT package for deployment into the IoT runtime environment.
-- `version` identifies the package release, aligned with the feature version `12001.0.0`.
+- `version` identifies the package release, aligned with the feature version `12001.0.1`.
 - `isInstallable: true` makes this package installable by the CM deployment framework.
 - `isToForceInstall: true` forces installation of this package when the deployment processes it, ensuring tasks are always available.
 - `forceRerunAfterDatabaseRestore: true` allows package installation to run again after a database restore, re-initializing IoT assets.
@@ -67,9 +67,9 @@ The root [`package.json`](package.json) defines an npm workspace that:
 
 ## Version and compatibility
 
-The current package version is `12001.0.0`, aligned with MES release `12.0.0`:
+The current package version is `12001.0.1`, aligned with MES release `12.0.0`:
 
-- IoT package: `Cmf.Community.IoTCustomAutomationConfiguration.IoT@12001.0.0`
+- IoT package: `Cmf.Community.IoTCustomAutomationConfiguration.IoT@12001.0.1`
 - npm tasks: `@criticalmanufacturing/connect-iot-custom-automationconfiguration-tasks@12001.0.0`
 - Connect IoT dependencies are pinned to `12.0.0`.
 - CM dependency versions: `12.0.0`

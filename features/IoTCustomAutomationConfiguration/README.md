@@ -186,14 +186,14 @@ See [`IoTCustomAutomationConfiguration.IoT/README.md`](IoTCustomAutomationConfig
 The root [`cmfpackage.json`](cmfpackage.json) ties the three sub-packages together into one installable feature:
 
 - `packageId: "Cmf.Community.IoTCustomAutomationConfiguration"` identifies the feature as a whole.
-- `version: "12001.0.0"` is the feature release version, matched across all three sub-packages.
+- `version: "12001.0.1"` is the feature release version, matched across all three sub-packages.
 - `description` is the generic CM Community customization deployment description used across this repository's root packages.
 - `packageType: "Root"` marks this as a composition/wrapper package rather than a package that ships its own content — it does not carry a `contentToPack`; it only declares dependencies.
 - `isInstallable: true` allows the CM deployment framework to install the package.
 - `isUniqueInstall: false` permits the package to be installed more than once (e.g. across environments) without being treated as a singleton install.
 - `dependencies` lists what gets installed together:
   - `Cmf.Environment` (`12.0.0`, `mandatory: false`) and `CriticalManufacturing.DeploymentMetadata` (`12.0.0`, `mandatory: false`) are optional MES environment/deployment-framework dependencies — present so the deployment tooling can resolve environment context if available, but installation does not fail if they are absent.
-  - `Cmf.Community.IoTCustomAutomationConfiguration.Business`, `.Data`, and `.IoT` (all pinned to `12001.0.0`, implicitly mandatory) are the three sub-packages actually documented above. Installing the root package installs all three together, in whatever order the deployment framework's dependency graph resolves (the `.Data` package additionally requires `.Business` to build first, via its own `preBuild` `relatedPackages` entry).
+  - `Cmf.Community.IoTCustomAutomationConfiguration.Business`, `.Data`, and `.IoT` (all pinned to `12001.0.1`, implicitly mandatory) are the three sub-packages actually documented above. Installing the root package installs all three together, in whatever order the deployment framework's dependency graph resolves (the `.Data` package additionally requires `.Business` to build first, via its own `preBuild` `relatedPackages` entry).
 
 A root package is therefore the feature-level installation and dependency entry point — it composes the Business, Data, and IoT packages into a single deployable unit without shipping any content of its own.
 
@@ -212,12 +212,16 @@ A root package is therefore the feature-level installation and dependency entry 
 
 ## Version and compatibility
 
-All four packages in this feature share the same release version, `12001.0.0`, aligned with MES `12.0.0`:
+All four packages in this feature share the same release version, `12001.0.1`, aligned with MES `12.0.0`:
 
-- Root package: `Cmf.Community.IoTCustomAutomationConfiguration@12001.0.0`
-- Business package: `Cmf.Community.IoTCustomAutomationConfiguration.Business@12001.0.0` (targets `.NET 10.0`, depends on `Cmf.Foundation.BusinessObjects@12.0.0`, `Cmf.Navigo.BusinessObjects@12.0.0`, `cmf.common.customactionutilities@11.3.0.1263488`)
-- Data package: `Cmf.Community.IoTCustomAutomationConfiguration.Data@12001.0.0` (pre-built against the Business package)
-- IoT package: `Cmf.Community.IoTCustomAutomationConfiguration.IoT@12001.0.0` (npm tasks package `@criticalmanufacturing/connect-iot-custom-automationconfiguration-tasks@12001.0.0`, using the `12.0.0` Connect IoT npm dist tag)
+- Root package: `Cmf.Community.IoTCustomAutomationConfiguration@12001.0.1`
+- Business package: `Cmf.Community.IoTCustomAutomationConfiguration.Business@12001.0.1` (targets `.NET 10.0`, depends on `Cmf.Foundation.BusinessObjects@12.0.0`, `Cmf.Navigo.BusinessObjects@12.0.0`, `cmf.common.customactionutilities@11.3.0.1263488`)
+- Data package: `Cmf.Community.IoTCustomAutomationConfiguration.Data@12001.0.1` (pre-built against the Business package)
+- IoT package: `Cmf.Community.IoTCustomAutomationConfiguration.IoT@12001.0.1` (npm tasks package `@criticalmanufacturing/connect-iot-custom-automationconfiguration-tasks@12001.0.0`, using the `12.0.0` Connect IoT npm dist tag)
 - Optional deployment-framework dependencies (`Cmf.Environment`, `CriticalManufacturing.DeploymentMetadata`): `12.0.0`
 
 When creating a release, keep the root package, all three sub-package versions, and the npm tasks package version aligned, and update the `12.0.0`-pinned CM dependencies and Connect IoT dist tag together when targeting a different MES release.
+
+## Uninstall
+
+[`Cmf.Community.IoTCustomAutomationConfiguration.Uninstall`](IoTCustomAutomationConfiguration.Uninstall/) removes this feature from an MES. Its README says what it ends, what stays and when it refuses.

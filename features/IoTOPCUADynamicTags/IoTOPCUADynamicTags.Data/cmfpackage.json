@@ -52,6 +52,11 @@
       "contentType": "EntityTypes"
     },
     {
+      "source": "DEEs/ProcessRules/Baseline/Before/*",
+      "target": "DeeRules/ProcessRules/Baseline/Before/",
+      "contentType": "ProcessRulesPre"
+    },
+    {
       "source": "DEEs/ProcessRules/$(version)/Before/*",
       "target": "DeeRules/ProcessRules/$(version)/Before",
       "contentType": "ProcessRulesPre"
