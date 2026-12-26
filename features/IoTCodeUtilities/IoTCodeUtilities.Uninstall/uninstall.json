@@ -1,0 +1,9 @@
+{
+  "packages": [
+    "Cmf.Community.IoTCodeUtilities",
+    "Cmf.Community.IoTCodeUtilities.IoT"
+  ],
+  "taskLibraries": [
+    "@criticalmanufacturing/connect-iot-controller-engine-custom-code-utilities-tasks"
+  ]
+}

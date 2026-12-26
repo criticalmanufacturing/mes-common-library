@@ -1,0 +1,9 @@
+{
+  "packages": [
+    "Cmf.Community.IoTJSONXML",
+    "Cmf.Community.IoTJSONXML.IoT"
+  ],
+  "taskLibraries": [
+    "@criticalmanufacturing/connect-iot-controller-engine-custom-jsonxml-tasks"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "packages": [
+    "Cmf.Community.IoTSecurityToolset",
+    "Cmf.Community.IoTSecurityToolset.IoT"
+  ],
+  "taskLibraries": [
+    "@criticalmanufacturing/connect-iot-controller-engine-custom-security-tasks"
+  ]
+}

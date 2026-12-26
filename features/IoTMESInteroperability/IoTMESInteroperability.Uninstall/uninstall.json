@@ -1,0 +1,41 @@
+{
+  "packages": [
+    "Cmf.Community.IoTMESInteroperability",
+    "Cmf.Community.IoTMESInteroperability.Business",
+    "Cmf.Community.IoTMESInteroperability.Data"
+  ],
+  "neededBy": [
+    "Cmf.Community.IoTOPCUADynamicTags"
+  ],
+  "smartTables": [
+    "IoTStateModelContext",
+    "IoTMetadataDefinition"
+  ],
+  "rules": [
+    "IoTAdjustResourceState",
+    "IoTCheckGetMaterialsFromPreviousSubResource",
+    "IoTCreateExternalDocuments",
+    "IoTCreateNewRecipe",
+    "IoTDetachConsumables",
+    "IoTMaterialOperation",
+    "IoTTerminateMaterial",
+    "NotifyMetadataChange"
+  ],
+  "actions": [
+    "IoTAdjustResourceState",
+    "IoTCheckGetMaterialsFromPreviousSubResource",
+    "IoTCreateExternalDocuments",
+    "IoTCreateNewRecipe",
+    "IoTDetachConsumables",
+    "IoTMaterialOperation",
+    "IoTTerminateMaterial",
+    "NotifyMetadataChange"
+  ],
+  "settings": {
+    "/IoT/IoTUtilities/DefaultRecipeType/": "General",
+    "/IoT/MaterialTracking/AllowTrackInWithoutMaterialId/": "False"
+  },
+  "kept": [
+    "the localized messages"
+  ]
+}

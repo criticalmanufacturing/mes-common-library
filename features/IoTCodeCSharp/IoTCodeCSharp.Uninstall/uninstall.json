@@ -1,0 +1,9 @@
+{
+  "packages": [
+    "Cmf.Community.IoTCodeCSharp",
+    "Cmf.Community.IoTCodeCSharp.IoT"
+  ],
+  "taskLibraries": [
+    "@criticalmanufacturing/connect-iot-controller-engine-codecsharp-tasks"
+  ]
+}

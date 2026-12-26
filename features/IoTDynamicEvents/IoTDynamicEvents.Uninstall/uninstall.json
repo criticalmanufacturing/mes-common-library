@@ -1,0 +1,9 @@
+{
+  "packages": [
+    "Cmf.Community.IoTDynamicEvents",
+    "Cmf.Community.IoTDynamicEvents.IoT.Packages"
+  ],
+  "taskLibraries": [
+    "@criticalmanufacturing/connect-iot-controller-engine-custom-dynamic-events-tasks"
+  ]
+}

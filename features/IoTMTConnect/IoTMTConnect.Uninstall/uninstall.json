@@ -1,0 +1,9 @@
+{
+  "packages": [
+    "Cmf.Community.IoTMTConnect",
+    "Cmf.Community.IoTMTConnect.IoT"
+  ],
+  "drivers": [
+    "@criticalmanufacturing/connect-iot-driver-mtconnect"
+  ]
+}
