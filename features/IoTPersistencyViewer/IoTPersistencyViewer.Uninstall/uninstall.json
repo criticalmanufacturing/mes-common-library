@@ -1,0 +1,6 @@
+{
+  "packages": [
+    "Cmf.Community.IoTPersistencyViewer",
+    "Cmf.Community.IoTPersistencyViewer.HTML"
+  ]
+}

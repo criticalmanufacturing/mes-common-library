@@ -1,0 +1,37 @@
+{
+  "packages": [
+    "Cmf.Community.IoTOPCUADynamicTags",
+    "Cmf.Community.IoTOPCUADynamicTags.Data",
+    "Cmf.Community.IoTOPCUADynamicTags.Database.Pre"
+  ],
+  "smartTables": [
+    "CustomIoTOPCUADataCollectionContext",
+    "CustomIoTOPCUAExecutionContext",
+    "CustomIoTOPCUARecipeContext"
+  ],
+  "rules": [
+    "CustomIoTOPCUADataCollectionContextST",
+    "CustomIoTOPCUAExecutionContextST"
+  ],
+  "actions": [
+    "CustomIoTOPCUADataCollectionContextST",
+    "CustomIoTOPCUAExecutionContextST"
+  ],
+  "managers": [
+    "DynamicTags_Manager"
+  ],
+  "stopFirst": [
+    {
+      "type": "AutomationController",
+      "name": "DynamicTags_Controller"
+    },
+    {
+      "type": "AutomationDriverDefinition",
+      "name": "DynamicTags_DriverDefinition"
+    }
+  ],
+  "kept": [
+    "the automation protocol OPCUA_Protocol, because other driver definitions can use it",
+    "the localized messages"
+  ]
+}

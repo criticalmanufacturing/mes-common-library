@@ -1,0 +1,62 @@
+{
+  "packages": [
+    "Cmf.Community.IoTCustomAutomationConfiguration",
+    "Cmf.Community.IoTCustomAutomationConfiguration.Business",
+    "Cmf.Community.IoTCustomAutomationConfiguration.Data",
+    "Cmf.Community.IoTCustomAutomationConfiguration.IoT"
+  ],
+  "smartTables": [
+    "CustomAutomationConfigurationMetadata"
+  ],
+  "rules": [
+    "CustomAutomationRetrieveConfigurationData"
+  ],
+  "actions": [
+    "CustomAutomationConfigurationNameGenerator",
+    "CustomAutomationCreateConfigurationEntities",
+    "CustomAutomationCreateConfigurationMetadata",
+    "CustomAutomationCreateRelatedEntityRelationOnConnectIoTEnable",
+    "CustomAutomationRetrieveConfigurationData",
+    "CustomAutomationUpdateConfigurationEntities"
+  ],
+  "actionGroups": [
+    {
+      "action": "CustomAutomationCreateConfigurationMetadata",
+      "group": "BusinessObjects.AutomationProtocolCollection.CreateVersion.Post"
+    },
+    {
+      "action": "CustomAutomationCreateConfigurationEntities",
+      "group": "ConnectIoTManagement.ConnectIoTManagementOrchestration.CreateAutomationControllerInstance.Post"
+    },
+    {
+      "action": "CustomAutomationCreateConfigurationEntities",
+      "group": "BusinessObjects.AutomationControllerInstance.CreateAutomationControllerInstance.Post"
+    },
+    {
+      "action": "CustomAutomationCreateRelatedEntityRelationOnConnectIoTEnable",
+      "group": "EntityTypeManagement.EntityTypeManagementOrchestration.FullUpdateEntityType.Post"
+    },
+    {
+      "action": "CustomAutomationUpdateConfigurationEntities",
+      "group": "ConnectIoTManagement.ConnectIoTManagementOrchestration.FullUpdateAutomationControllerInstance.Pre"
+    },
+    {
+      "action": "CustomAutomationUpdateConfigurationEntities",
+      "group": "ConnectIoTManagement.ConnectIoTManagementOrchestration.FullUpdateAutomationControllerInstance.Post"
+    }
+  ],
+  "taskLibraries": [
+    "@criticalmanufacturing/connect-iot-custom-automationconfiguration-tasks"
+  ],
+  "instances": [
+    {
+      "schema": "UserDataModel",
+      "entityType": "CustomAutomationConfiguration"
+    }
+  ],
+  "kept": [
+    "the entity types CustomAutomationConfiguration, CustomAutomationConfigurationValue and CustomAutomationConfigurationStructure with their data",
+    "the lookup table values, name generators, features and localized messages",
+    "ConnectIoTEnabled on the entity type Resource, because other packages can need it"
+  ]
+}

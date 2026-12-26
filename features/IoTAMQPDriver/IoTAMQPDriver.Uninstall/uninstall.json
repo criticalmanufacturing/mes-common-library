@@ -1,0 +1,9 @@
+{
+  "packages": [
+    "Cmf.Community.IoTAMQPDriver",
+    "Cmf.Community.IoTAMQPDriver.IoT"
+  ],
+  "drivers": [
+    "@criticalmanufacturing/connect-iot-driver-amqp"
+  ]
+}

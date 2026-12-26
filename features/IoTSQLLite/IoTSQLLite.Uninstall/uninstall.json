@@ -1,0 +1,9 @@
+{
+  "packages": [
+    "Cmf.Community.IoTSQLLite",
+    "Cmf.Community.IoTSQLLite.IoT"
+  ],
+  "taskLibraries": [
+    "@criticalmanufacturing/connect-iot-controller-engine-custom-sqlite-tasks"
+  ]
+}

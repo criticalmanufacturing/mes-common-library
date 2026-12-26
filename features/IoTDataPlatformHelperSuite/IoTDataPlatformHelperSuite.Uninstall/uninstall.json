@@ -1,0 +1,11 @@
+{
+  "packages": [
+    "Cmf.Community.IoTDataPlatformHelperSuite",
+    "Cmf.Community.IoTDataPlatformHelperSuite.IoT",
+    "Cmf.Community.IoTDataPlatformHelperSuite.IoT.Python"
+  ],
+  "taskLibraries": [
+    "@criticalmanufacturing/connect-iot-controller-engine-custom-dataplatform-tasks",
+    "@criticalmanufacturing/connect-iot-controller-engine-custom-dataplatform-python-tasks"
+  ]
+}
