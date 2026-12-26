@@ -47,3 +47,7 @@ See [IoTDataPlatformHelperSuite.IoT.Python/README.md](IoTDataPlatformHelperSuite
 - **`cmfpackage.json`** — the root deployment manifest tying the two IoT sub-packages together as one installable feature, with a (non-mandatory) dependency on `Cmf.Environment` and `CriticalManufacturing.DeploymentMetadata` 11.3.1.
 - **`.devcontainer/`, `.config/dotnet-tools.json`, `global.json`, `NuGet.Config`** — standard CM MES repo tooling shared by the whole feature (devcontainer definition, dotnet SDK pin 8.0.301, dotnet tool manifest, NuGet feed config).
 - **`repositories.json`** / **`deploymentdir/`** — CI package-repository paths and the (currently empty) build output directory used by the CM deployment framework.
+
+## Uninstall
+
+[`Cmf.Community.IoTDataPlatformHelperSuite.Uninstall`](IoTDataPlatformHelperSuite.Uninstall/) removes this feature from an MES. Its README says what it ends, what stays and when it refuses.

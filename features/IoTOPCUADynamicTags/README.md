@@ -28,3 +28,7 @@ This feature targets MES `12.0.0` and uses package version `12001.0.0`.
 Install the root package through the Critical Manufacturing package deployment process. The root package installs its Data and Database.Pre dependencies in the appropriate order. The Connect IoT controller configuration references the standard Connect IoT controller-engine task packages and must be deployed to a compatible Connect IoT environment.
 
 See the package-specific READMEs for the content and manifest details of each child package.
+
+## Uninstall
+
+[`Cmf.Community.IoTOPCUADynamicTags.Uninstall`](IoTOPCUADynamicTags.Uninstall/) removes this feature from an MES. Its README says what it ends, what stays and when it refuses.

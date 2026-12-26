@@ -1,0 +1,19 @@
+{
+  "packageId": "Cmf.Community.IoTJSONXML.Uninstall",
+  "version": "12001.0.0",
+  "description": "Uninstalls IoTJSONXML 12001.0.0",
+  "packageType": "Root",
+  "isInstallable": true,
+  "isUniqueInstall": false,
+  "dependencies": [
+    {
+      "id": "Cmf.Environment",
+      "version": "12.0.0",
+      "mandatory": false
+    },
+    {
+      "id": "Cmf.Community.IoTJSONXML.Uninstall.Steps",
+      "version": "12001.0.0"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "packageId": "Cmf.Community.IoTCustomAutomationConfiguration.Uninstall",
+  "version": "12001.0.1",
+  "description": "Uninstalls IoTCustomAutomationConfiguration 12001.0.1",
+  "packageType": "Root",
+  "isInstallable": true,
+  "isUniqueInstall": false,
+  "dependencies": [
+    {
+      "id": "Cmf.Environment",
+      "version": "12.0.0",
+      "mandatory": false
+    },
+    {
+      "id": "Cmf.Community.IoTCustomAutomationConfiguration.Uninstall.Steps",
+      "version": "12001.0.1"
+    }
+  ]
+}

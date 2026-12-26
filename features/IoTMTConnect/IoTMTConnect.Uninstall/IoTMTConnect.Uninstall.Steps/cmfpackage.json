@@ -1,0 +1,31 @@
+{
+  "packageId": "Cmf.Community.IoTMTConnect.Uninstall.Steps",
+  "version": "12001.0.0",
+  "description": "Steps that uninstall IoTMTConnect 12001.0.0",
+  "packageType": "Generic",
+  "isInstallable": true,
+  "isUniqueInstall": true,
+  "steps": [
+    {
+      "title": "Check that it is not in use",
+      "type": "RunSql",
+      "contentPath": "Online/*.sql",
+      "targetDatabase": "$(Product.Database.Online)"
+    },
+    {
+      "title": "Allow the next uninstall",
+      "type": "ProcessRules",
+      "contentPath": "Rules/AllowNextUninstallIoTMTConnect.cs"
+    }
+  ],
+  "contentToPack": [
+    {
+      "source": "Online/*",
+      "target": "Online/"
+    },
+    {
+      "source": "Rules/*",
+      "target": "Rules/"
+    }
+  ]
+}

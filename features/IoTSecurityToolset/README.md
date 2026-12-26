@@ -90,3 +90,7 @@ The root feature directory has no npm workspace of its own — it only holds the
 - [`.devcontainer/devcontainer.json`](.devcontainer/devcontainer.json) defines the VS Code dev container image (`criticalmanufacturing.io/criticalmanufacturing/devcontainer:11`) and features used for local development, including the CM CLI, Portal SDK, Docker-in-Docker, and a Chrome testing feature.
 - [`.config/dotnet-tools.json`](.config/dotnet-tools.json) is a .NET local tool manifest pinning `dotnet-coverage` version `17.6.0`.
 - `.project-config.json` also records project-level metadata such as the base layer (`MES`), tenant (`Community`), MES version (`12.0.0`), and NPM/NuGet registry addresses used by CM scaffolding tooling.
+
+## Uninstall
+
+[`Cmf.Community.IoTSecurityToolset.Uninstall`](IoTSecurityToolset.Uninstall/) removes this feature from an MES. Its README says what it ends, what stays and when it refuses.

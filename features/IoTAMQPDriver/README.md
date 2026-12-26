@@ -120,3 +120,7 @@ At minimum, configure the driver with an AMQP broker address and port. The main 
 | `connectingTimeout` | `30000` | Maximum connection wait in milliseconds. |
 
 Command-specific extended data is defined in the npm package manifest and includes `address`, `durable`, `expirationPolicy`, and `capabilities`, plus parameter types for message body and subject values.
+
+## Uninstall
+
+[`Cmf.Community.IoTAMQPDriver.Uninstall`](IoTAMQPDriver.Uninstall/) removes this feature from an MES. Its README says what it ends, what stays and when it refuses.

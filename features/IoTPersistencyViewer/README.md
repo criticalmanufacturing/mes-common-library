@@ -53,3 +53,7 @@ The tab hooks the entity page's native reload rather than a custom button: it su
 - Angular 17.3, `cmf-mes-ui` 12.0.0 (pulls in `cmf-core`, `cmf-core-controls`, `cmf-core-business-controls`).
 - `@swimlane/ngx-graph` (dagre-based layout) for the graph view.
 - `CodeEditorModule` for the raw-JSON edit mode.
+
+## Uninstall
+
+[`Cmf.Community.IoTPersistencyViewer.Uninstall`](IoTPersistencyViewer.Uninstall/) removes this feature from an MES. Its README says what it ends, what stays and when it refuses.

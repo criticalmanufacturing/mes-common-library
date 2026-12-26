@@ -18,3 +18,7 @@ The root package uses version `12001.0.0` and targets MES `12.0.0`. It has optio
 - Use sleep, timeout, repeated, and cron-style timers in event workflows.
 
 Install the root package through the Critical Manufacturing package deployment process. See the child package README for task-library, manifest, and build details.
+
+## Uninstall
+
+[`Cmf.Community.IoTDynamicEvents.Uninstall`](IoTDynamicEvents.Uninstall/) removes this feature from an MES. Its README says what it ends, what stays and when it refuses.
