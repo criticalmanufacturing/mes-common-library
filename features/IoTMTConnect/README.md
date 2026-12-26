@@ -77,3 +77,7 @@ npm run packagePacker
 ```
 
 See [`IoTMTConnect.IoT/README.md`](IoTMTConnect.IoT/README.md) for what each script does (`build` compiles the driver and integration-test TypeScript sources and the .NET Core components; `test` runs Mocha integration tests; `test:cover` adds NYC coverage; `lint`/`lint:fix` run ESLint; `packagePacker` creates the npm deployment artifact) and for full driver implementation and configuration details.
+
+## Uninstall
+
+[`Cmf.Community.IoTMTConnect.Uninstall`](IoTMTConnect.Uninstall/) removes this feature from an MES. Its README says what it ends, what stays and when it refuses.

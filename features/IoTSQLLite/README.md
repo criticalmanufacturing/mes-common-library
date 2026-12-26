@@ -109,3 +109,7 @@ The root npm workspace delegates `build`, `test`, `lint`, and packaging commands
 - `packagePacker` creates the npm deployment artifact through the CM package bundler.
 
 Test files are excluded from the npm package by `.npmignore`. See [`IoTSQLLite.IoT/README.md`](IoTSQLLite.IoT/README.md) for the full dependency list and further detail.
+
+## Uninstall
+
+[`Cmf.Community.IoTSQLLite.Uninstall`](IoTSQLLite.Uninstall/) removes this feature from an MES. Its README says what it ends, what stays and when it refuses.

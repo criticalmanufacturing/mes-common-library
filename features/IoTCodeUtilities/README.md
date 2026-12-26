@@ -17,3 +17,7 @@ The root package uses version `12001.0.0` and targets MES `12.0.0`. It has optio
 - Register MES API utilities for object lookup, attribute loading, query execution, and automation instance state updates.
 
 Install the root package through the Critical Manufacturing package deployment process. See the child package README for task-library, manifest, and build details.
+
+## Uninstall
+
+[`Cmf.Community.IoTCodeUtilities.Uninstall`](IoTCodeUtilities.Uninstall/) removes this feature from an MES. Its README says what it ends, what stays and when it refuses.

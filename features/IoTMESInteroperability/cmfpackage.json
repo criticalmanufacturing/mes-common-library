@@ -1,6 +1,6 @@
 {
   "packageId": "Cmf.Community.IoTMESInteroperability",
-  "version": "12001.0.0",
+  "version": "12001.0.1",
   "description": "This package deploys Critical Manufacturing Community Customization",
   "packageType": "Root",
   "isInstallable": true,
@@ -18,11 +18,11 @@
     },
     {
       "id": "Cmf.Community.IoTMESInteroperability.Business",
-      "version": "12001.0.0"
+      "version": "12001.0.1"
     },
     {
       "id": "Cmf.Community.IoTMESInteroperability.Data",
-      "version": "12001.0.0"
+      "version": "12001.0.1"
     }
   ]
 }

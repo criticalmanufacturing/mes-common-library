@@ -1,0 +1,19 @@
+{
+  "packageId": "Cmf.Community.IoTDynamicEvents.Uninstall",
+  "version": "12001.0.0",
+  "description": "Uninstalls IoTDynamicEvents 12001.0.0",
+  "packageType": "Root",
+  "isInstallable": true,
+  "isUniqueInstall": false,
+  "dependencies": [
+    {
+      "id": "Cmf.Environment",
+      "version": "12.0.0",
+      "mandatory": false
+    },
+    {
+      "id": "Cmf.Community.IoTDynamicEvents.Uninstall.Steps",
+      "version": "12001.0.0"
+    }
+  ]
+}

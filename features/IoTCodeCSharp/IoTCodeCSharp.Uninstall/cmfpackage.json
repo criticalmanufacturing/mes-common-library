@@ -1,0 +1,19 @@
+{
+  "packageId": "Cmf.Community.IoTCodeCSharp.Uninstall",
+  "version": "12001.0.0",
+  "description": "Uninstalls IoTCodeCSharp 12001.0.0",
+  "packageType": "Root",
+  "isInstallable": true,
+  "isUniqueInstall": false,
+  "dependencies": [
+    {
+      "id": "Cmf.Environment",
+      "version": "12.0.0",
+      "mandatory": false
+    },
+    {
+      "id": "Cmf.Community.IoTCodeCSharp.Uninstall.Steps",
+      "version": "12001.0.0"
+    }
+  ]
+}

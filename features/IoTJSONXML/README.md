@@ -17,3 +17,7 @@ The root package uses version `12001.0.0` and targets MES `12.0.0`. It has optio
 - Use both operations as custom tasks in the Connect IoT workflow designer.
 
 Install the root package through the Critical Manufacturing package deployment process. See the child package README and the [task-library README](IoTJSONXML.IoT/src/controller-engine-custom-jsonxml-tasks/README.md) for package and task-level development details.
+
+## Uninstall
+
+[`Cmf.Community.IoTJSONXML.Uninstall`](IoTJSONXML.Uninstall/) removes this feature from an MES. Its README says what it ends, what stays and when it refuses.

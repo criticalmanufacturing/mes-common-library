@@ -1,0 +1,36 @@
+{
+  "packageId": "Cmf.Community.IoTJSONXML.Uninstall.Steps",
+  "version": "12001.0.0",
+  "description": "Steps that uninstall IoTJSONXML 12001.0.0",
+  "packageType": "Generic",
+  "isInstallable": true,
+  "isUniqueInstall": true,
+  "steps": [
+    {
+      "title": "Check that it is not in use",
+      "type": "RunSql",
+      "contentPath": "Online/*.sql",
+      "targetDatabase": "$(Product.Database.Online)"
+    },
+    {
+      "title": "Allow the next uninstall",
+      "type": "ProcessRules",
+      "contentPath": "Rules/AllowNextUninstallIoTJSONXML.cs"
+    },
+    {
+      "title": "End what it brought",
+      "type": "ProcessRules",
+      "contentPath": "Rules/UninstallIoTJSONXML.cs"
+    }
+  ],
+  "contentToPack": [
+    {
+      "source": "Online/*",
+      "target": "Online/"
+    },
+    {
+      "source": "Rules/*",
+      "target": "Rules/"
+    }
+  ]
+}
