@@ -1,5 +1,12 @@
 using System;
 using System.Collections.Generic;
+using Cmf.Foundation.BusinessObjects.Abstractions;
+using Cmf.Foundation.BusinessOrchestration.Abstractions;
+using Cmf.Foundation.BusinessOrchestration.GenericServiceManagement.InputObjects;
+using Cmf.Foundation.BusinessOrchestration.RuleManagement.InputObjects;
+using Cmf.Foundation.Common.Abstractions;
+using Cmf.Foundation.Common.Base;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace Cmf.Community.IoTMESInteroperability.Actions.ProcessRules.Baseline.Before
 {
