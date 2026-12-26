@@ -157,12 +157,14 @@ namespace Cmf.Community.IoTMESInteroperability.Actions
             UseReference("Cmf.Navigo.BusinessObjects.dll", "Cmf.Navigo.BusinessObjects");
             UseReference("Cmf.Navigo.BusinessOrchestration.dll", "Cmf.Navigo.BusinessOrchestration.Abstractions");
             UseReference("Cmf.Common.CustomActionUtilities.dll", "Cmf.Common.CustomActionUtilities");
+            UseReference("Cmf.Common.CustomActionUtilities.dll", "Cmf.Common.CustomActionUtilities.Abstractions");
             UseReference("Cmf.Community.IoTMESInteroperability.Common.dll", "Cmf.Community.IoTMESInteroperability.Common");
             UseReference("Cmf.Community.IoTMESInteroperability.Common.dll", "Cmf.Community.IoTMESInteroperability");
+            UseReference("Cmf.Community.IoTMESInteroperability.Common.dll", "Cmf.Community.IoTMESInteroperability.Utilities");
             UseReference("Cmf.Community.IoTMESInteroperability.Orchestration.dll", "Cmf.Community.IoTMESInteroperability.Orchestration");
             UseReference("Cmf.Community.IoTMESInteroperability.Orchestration.dll", "Cmf.Community.IoTMESInteroperability.Orchestration.InputObjects");
             UseReference("Cmf.Community.IoTMESInteroperability.Orchestration.dll", "Cmf.Community.IoTMESInteroperability.Orchestration.OutputObjects");
-            UseReference("Cmf.Community.IoTMESInteroperability.Common.dll", "Cmf.Community.IoTMESInteroperability.Orchestration.Abstractions");
+            UseReference("Cmf.Community.IoTMESInteroperability.Orchestration.dll", "Cmf.Community.IoTMESInteroperability");
 
 
             #region Service Provider

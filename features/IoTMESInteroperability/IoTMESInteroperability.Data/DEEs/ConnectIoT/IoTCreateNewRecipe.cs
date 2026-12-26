@@ -57,6 +57,9 @@ namespace Cmf.Community.IoTMESInteroperability.Actions.ConnectIoT
 
             //Custom
             UseReference("Cmf.Common.CustomActionUtilities.dll", "Cmf.Common.CustomActionUtilities");
+            UseReference("Cmf.Common.CustomActionUtilities.dll", "Cmf.Common.CustomActionUtilities.Abstractions");
+            UseReference("Cmf.Common.CustomActionUtilities.dll", "Cmf.Common.CustomActionUtilities.Extensions");
+            UseReference("Cmf.Community.IoTMESInteroperability.Common.dll", "Cmf.Community.IoTMESInteroperability.Common");
             UseReference("Newtonsoft.Json.dll", "Newtonsoft.Json");
 
             #region Service Provider

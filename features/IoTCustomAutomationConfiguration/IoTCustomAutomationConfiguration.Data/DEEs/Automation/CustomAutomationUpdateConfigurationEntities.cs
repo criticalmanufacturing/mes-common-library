@@ -37,8 +37,8 @@ namespace Cmf.Community.IoTCustomAutomationConfiguration.Actions.Actions.Automat
             UseReference("Cmf.Common.CustomActionUtilities.dll", "Cmf.Common.CustomActionUtilities.Extensions");
 
             //Custom
-            UseReference("Cmf.Community.IoTCustomAutomationConfiguration.Actions.Orchestration.dll", "Cmf.Community.IoTCustomAutomationConfiguration.Actions.Orchestration");
-            UseReference("Cmf.Community.IoTCustomAutomationConfiguration.Actions.Orchestration.dll", "Cmf.Community.IoTCustomAutomationConfiguration.Actions.Orchestration.InputObjects");
+            UseReference("Cmf.Community.IoTCustomAutomationConfiguration.Orchestration.dll", "Cmf.Community.IoTCustomAutomationConfiguration.Actions.Orchestration");
+            UseReference("Cmf.Community.IoTCustomAutomationConfiguration.Orchestration.dll", "Cmf.Community.IoTCustomAutomationConfiguration.Actions.Orchestration.InputObjects");
 
 
             IServiceProvider serviceProvider = (IServiceProvider)Input["ServiceProvider"];

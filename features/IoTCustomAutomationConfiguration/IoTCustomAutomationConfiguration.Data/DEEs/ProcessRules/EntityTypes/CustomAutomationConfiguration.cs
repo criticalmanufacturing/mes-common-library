@@ -45,7 +45,7 @@ namespace Cmf.Community.IoTCustomAutomationConfiguration.Actions.Actions.Process
             UseReference("", "Cmf.Foundation.BusinessOrchestration.TableManagement.InputObjects");
             UseReference("", "Cmf.Foundation.BusinessOrchestration.ConfigurationManagement.InputObjects");
             // Custom
-            UseReference("Cmf.Community.IoTCustomAutomationConfiguration.Actions.Common.dll", "Cmf.Community.IoTCustomAutomationConfiguration.Actions.Common");
+            UseReference("Cmf.Community.IoTCustomAutomationConfiguration.Common.dll", "Cmf.Community.IoTCustomAutomationConfiguration.Actions.Common");
 
             // Name of the entity to be generated
             string newEntityName = CustomAutomationConfigurationConstants.CustomEntityTypeCustomAutomationConfiguration;
