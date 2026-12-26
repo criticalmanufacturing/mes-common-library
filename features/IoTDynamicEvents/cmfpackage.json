@@ -17,7 +17,7 @@
       "mandatory": false
     },
     {
-      "id": "Cmf.Community.IoTDynamicEvents.IoT",
+      "id": "Cmf.Community.IoTDynamicEvents.IoT.Packages",
       "version": "12001.0.0"
     }
   ]
