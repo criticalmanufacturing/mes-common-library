@@ -24,9 +24,9 @@ namespace Cmf.Community.IoTCustomAutomationConfiguration.Actions.Actions.Automat
             UseReference("", "Microsoft.Extensions.DependencyInjection");
 
             //Custom
-            UseReference("Cmf.Community.IoTCustomAutomationConfiguration.Actions.Common.dll", "Cmf.Community.IoTCustomAutomationConfiguration.Actions.Common.DataStructures");
-            UseReference("Cmf.Community.IoTCustomAutomationConfiguration.Actions.Orchestration.dll", "Cmf.Community.IoTCustomAutomationConfiguration.Actions.Orchestration");
-            UseReference("Cmf.Community.IoTCustomAutomationConfiguration.Actions.Orchestration.dll", "Cmf.Community.IoTCustomAutomationConfiguration.Actions.Orchestration.InputObjects");
+            UseReference("Cmf.Community.IoTCustomAutomationConfiguration.Common.dll", "Cmf.Community.IoTCustomAutomationConfiguration.Actions.Common.DataStructures");
+            UseReference("Cmf.Community.IoTCustomAutomationConfiguration.Orchestration.dll", "Cmf.Community.IoTCustomAutomationConfiguration.Actions.Orchestration");
+            UseReference("Cmf.Community.IoTCustomAutomationConfiguration.Orchestration.dll", "Cmf.Community.IoTCustomAutomationConfiguration.Actions.Orchestration.InputObjects");
 
             IServiceProvider serviceProvider = (IServiceProvider)Input["ServiceProvider"];
             IEntityFactory entityFactory = serviceProvider.GetService<IEntityFactory>();

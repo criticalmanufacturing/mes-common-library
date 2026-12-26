@@ -22,9 +22,9 @@ namespace Cmf.Community.IoTCustomAutomationConfiguration.Actions.Actions.Entitie
             UseReference("Cmf.Common.CustomActionUtilities.dll", "Cmf.Common.CustomActionUtilities.Abstractions");
             UseReference("Cmf.Common.CustomActionUtilities.dll", "Cmf.Common.CustomActionUtilities");
             UseReference("", "System.Data");
-            UseReference("Cmf.Community.IoTCustomAutomationConfiguration.Actions.Common.dll", "Cmf.Community.IoTCustomAutomationConfiguration.Actions.Common.Extensions");
-            UseReference("Cmf.Community.IoTCustomAutomationConfiguration.Actions.Orchestration.dll", "Cmf.Community.IoTCustomAutomationConfiguration.Actions.Orchestration");
-            UseReference("Cmf.Community.IoTCustomAutomationConfiguration.Actions.Orchestration.dll", "Cmf.Community.IoTCustomAutomationConfiguration.Actions.Orchestration.InputObjects");
+            UseReference("Cmf.Community.IoTCustomAutomationConfiguration.Common.dll", "Cmf.Community.IoTCustomAutomationConfiguration.Actions.Common.Extensions");
+            UseReference("Cmf.Community.IoTCustomAutomationConfiguration.Orchestration.dll", "Cmf.Community.IoTCustomAutomationConfiguration.Actions.Orchestration");
+            UseReference("Cmf.Community.IoTCustomAutomationConfiguration.Orchestration.dll", "Cmf.Community.IoTCustomAutomationConfiguration.Actions.Orchestration.InputObjects");
             UseReference("Cmf.Foundation.BusinessOrchestration.dll", "Cmf.Foundation.BusinessOrchestration.EntityTypeManagement.OutputObjects");
 
 

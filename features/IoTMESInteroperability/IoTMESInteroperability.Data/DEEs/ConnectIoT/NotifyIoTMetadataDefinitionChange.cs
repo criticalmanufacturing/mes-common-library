@@ -46,6 +46,7 @@ namespace Cmf.Community.IoTMESInteroperability.Actions
             // Custom
             UseReference("Cmf.Community.IoTMESInteroperability.Common.dll", "Cmf.Community.IoTMESInteroperability.Common");
             UseReference("Cmf.Community.IoTMESInteroperability.Common.dll", "Cmf.Community.IoTMESInteroperability");
+            UseReference("Cmf.Community.IoTMESInteroperability.Common.dll", "Cmf.Community.IoTMESInteroperability.Utilities");
 
             string targetSmartTableName = IoTUtilitiesConstants.IoTMetadataDefinition;
 

@@ -53,9 +53,8 @@ namespace Cmf.Community.IoTMESInteroperability.Actions
             UseReference("Cmf.Navigo.BusinessObjects.dll", "Cmf.Navigo.BusinessObjects.Abstractions");
 
             // Custom
-            UseReference("Cmf.Custom.IoT.Utilities.Common.dll", "Cmf.Custom.IoT.Utilities.Common");
-            UseReference("Cmf.Custom.IoT.Utilities.Common.dll", "Cmf.Custom.IoT.Utilities");
-            UseReference("Cmf.Custom.IoT.Utilities.Common.dll", "Cmf.Custom.IoT.Utilities.Common.Objects");
+            UseReference("Cmf.Community.IoTMESInteroperability.Common.dll", "Cmf.Community.IoTMESInteroperability.Common");
+            UseReference("Cmf.Community.IoTMESInteroperability.Common.dll", "Cmf.Community.IoTMESInteroperability.Utilities");
 
             // Common
             UseReference("Cmf.Common.CustomActionUtilities.dll", "Cmf.Common.CustomActionUtilities");

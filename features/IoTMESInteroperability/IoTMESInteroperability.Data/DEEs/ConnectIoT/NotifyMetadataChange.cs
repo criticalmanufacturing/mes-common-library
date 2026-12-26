@@ -54,6 +54,7 @@ namespace Cmf.Community.IoTMESInteroperability.Actions
             // Custom
             UseReference("Cmf.Community.IoTMESInteroperability.Common.dll", "Cmf.Community.IoTMESInteroperability.Common");
             UseReference("Cmf.Community.IoTMESInteroperability.Common.dll", "Cmf.Community.IoTMESInteroperability");
+            UseReference("Cmf.Community.IoTMESInteroperability.Common.dll", "Cmf.Community.IoTMESInteroperability.Utilities");
 
             const string Subject = "CMF.IoT.Utilities.MetadataChange";
             const string Message = "NewValueIoTMetadata";
